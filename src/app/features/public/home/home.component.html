@@ -13,20 +13,27 @@
     </div>
 
     <div class="hero__visual">
-      <forma-phone-mockup size="lg" fallbackLabel="Forma home screen" />
+      <forma-phone-mockup
+        size="lg"
+        src="assets/app-screenshots/home.jpeg"
+        alt="Forma home screen"
+        fallbackLabel="Forma home screen"
+      />
     </div>
   </div>
 </section>
 
 <section id="features" class="features">
-  <div class="container">
-    <h2>Built around how you actually train</h2>
-    <div class="features__grid">
+  <div class="container features__row">
+    <h2 class="features__heading">Built around how you actually train</h2>
+    <div class="features__list">
       @for (feature of features; track feature.title) {
-        <div class="card feature-card">
-          <span class="feature-card__icon">{{ feature.icon }}</span>
-          <h3>{{ feature.title }}</h3>
-          <p>{{ feature.description }}</p>
+        <div class="feature-row">
+          <span class="feature-row__glyph" aria-hidden="true">{{ feature.icon }}</span>
+          <div class="feature-row__copy">
+            <h3>{{ feature.title }}</h3>
+            <p>{{ feature.description }}</p>
+          </div>
         </div>
       }
     </div>
@@ -41,7 +48,7 @@
           <forma-phone-mockup [src]="slide.screenshot" [alt]="'Forma app: ' + slide.eyebrow" [fallbackLabel]="slide.eyebrow" />
         </div>
         <div class="showcase__copy">
-          <span class="showcase__eyebrow">{{ slide.eyebrow }}</span>
+          <span class="showcase__eyebrow"><span class="showcase__dot" aria-hidden="true"></span>{{ slide.eyebrow }}</span>
           <h3>{{ slide.title }}</h3>
           <p>{{ slide.description }}</p>
         </div>

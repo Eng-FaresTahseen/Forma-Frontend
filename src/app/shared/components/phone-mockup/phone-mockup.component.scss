@@ -15,6 +15,16 @@
     --phone-w: 300px;
     --phone-h: 620px;
   }
+
+  @media (max-width: 480px) {
+    --phone-w: 200px;
+    --phone-h: 416px;
+
+    &--lg {
+      --phone-w: 220px;
+      --phone-h: 458px;
+    }
+  }
 }
 
 .phone__notch {

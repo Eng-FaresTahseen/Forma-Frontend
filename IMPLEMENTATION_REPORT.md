@@ -1,16 +1,30 @@
 # Implementation Report
 
-## Completed
-- Public landing page at `/` (hero, features, app showcase with replaceable screenshots, how it works, download from runtime config, static FAQ, footer; no admin links).
-- Admin shell and login, with backend `/api/admin/me` ADMIN verification, guards, access-denied page.
-- Admin modules: Dashboard, Analytics, Users (list, detail, subscription actions), Subscriptions (list, audit detail), Subscription Requests (approve/reject), Redemption Codes (one-time code dialog with Copy, revoke), Support (list, detail, public messages vs. internal notes), FAQ, AI Spending (read-only), App Releases (sync form).
-- Auth: in-memory access token, session-scoped refresh token, shared single refresh on concurrent 401s, retry once, no refresh on 403.
-- Runtime config (`public/runtime-config.json`), `vercel.json` (SPA fallback, noindex header for `/admin`), `robots.txt` disallowing `/admin`.
+## Completed — public website (`/`)
+Hero, features, app showcase (replaceable screenshots in `public/assets/app-screenshots/`), how it works, download (URL from runtime config, graceful fallback when empty), static FAQ, footer. No admin links. No anonymous call to `/api/faq`.
 
-## Tests and build: NOT executed
-This environment has no network access, so `npm install`, `ng build` and `ng test` were never run. Nothing in this project has been compiled. A spec file for the API services was written (`src/app/core/services/admin-services.spec.ts`) but not run. Expect to fix a few compile errors on the first build.
+## Completed — admin (`/admin`)
+Login, ADMIN verification via `GET /api/admin/me`, access-denied page, guards, shell (sidebar, topbar, breadcrumbs), and these modules: Dashboard, Analytics, Users (list, detail, usage, subscription actions), Subscriptions (list, audit detail), Subscription Requests (approve/reject), Redemption Codes (one-time code dialog with Copy, revoke), Support (public messages vs. internal notes, status, assignee, read), FAQ, AI Spending (read-only), App Releases (sync form).
 
-## Known gaps
-- No specs yet for: AuthService login/logout/refresh, guards, interceptor concurrency, support note separation, public page.
-- Admin routes get noindex only through the Vercel header, not a meta tag.
-- `runtime-config.json` still contains placeholder URLs.
+## Authentication
+In-memory access token, session-scoped refresh token, functional interceptor, single shared refresh for concurrent 401s, one retry per request, no refresh on 403, logout on refresh failure, session restore on reload. Backend remains the final authority.
+
+## Runtime configuration
+`public/runtime-config.json` (`apiBaseUrl`, `androidDownloadUrl`), loaded before app init, served `no-store`. The template ships with placeholders: set real values before deploying.
+
+## Tests and build (as reported by the project owner)
+Run on the owner's machine (not in the environment that produced this report, which has no network access):
+- `npm install` — OK
+- `ng build` — clean, no errors
+- `ng test` — 32 tests, 0 failures
+
+Spec files: `auth.service.spec.ts`, `auth.interceptor.spec.ts`, `guards.spec.ts`, `admin-services.spec.ts`, `redemption-codes.component.spec.ts`, `ticket-detail.component.spec.ts`, `home.component.spec.ts`.
+
+## Noindex / robots
+`robots.txt` disallows `/admin`; admin pages set `<meta name="robots" content="noindex, nofollow">`; `vercel.json` adds `X-Robots-Tag` for `/admin/*`.
+
+## Known limitations (backend has no endpoint)
+Role changes, user deletion/suspension, AI budget editing, release list/edit/delete, support text search, authenticated-free public FAQ. These are intentionally not simulated.
+
+## Deployment
+Vercel, framework preset "Other". `vercel.json` provides the build command, output directory `dist/forma-web/browser`, SPA fallback (refresh on `/admin/users` does not 404), and headers. Backend must set `CORS_ALLOWED_ORIGINS` to the exact Vercel origin (no trailing slash, no wildcard).

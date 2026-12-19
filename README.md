@@ -2,28 +2,18 @@
 
 ## Status
 
-This is the **scaffold + core auth + admin shell skeleton** step of the agreed
-build plan:
-
-1. ✅ Scaffold (Angular setup, structure, design tokens, runtime config)
-2. ✅ Core: Auth service, interceptor, guards, models
-3. ✅ Public landing website (hero, features, app showcase, how it works,
-   download, static FAQ — no admin link, no anonymous `/api/faq` call)
-4. ✅ Admin shell + Login (sidebar/topbar shell, login page, access-denied page,
-   noindex meta on all admin routes, robots.txt disallow)
-5. ⏳ Admin modules (Dashboard has a placeholder; Analytics/Users/Subscriptions/
-   Subscription Requests/Redemption Codes/Support/FAQ/AI Spend/App Releases
-   are not yet built)
-6. ⏳ Build + zip + final delivery
+All planned steps are complete: scaffold, core auth, public site, admin shell + login, all admin modules, build and tests (see `IMPLEMENTATION_REPORT.md`).
 
 ## Run it
 
 ```bash
 npm install
-ng serve
+ng serve      # dev
+ng build      # production build
+ng test       # unit tests
 ```
 
-Then edit `public/runtime-config.json` with your real backend URL:
+Edit `public/runtime-config.json` with your real values before deploying:
 
 ```json
 {
@@ -32,21 +22,7 @@ Then edit `public/runtime-config.json` with your real backend URL:
 }
 ```
 
-Try an admin login at `/admin/login` with a real ADMIN account from your
-Spring Boot backend — the full auth flow (login → verify ADMIN → dashboard,
-token refresh, logout) is implemented and should work end-to-end already.
-
-## Not yet executed
-
-`npm install`, `ng build`, and `ng test` have **not** been run in this
-environment (no network access here). Please run them on your machine and
-report back any TypeScript/template errors — happy to fix immediately.
-
-## Next step
-
-Say "كمل" and I'll build out the remaining admin modules (Analytics, Users,
-Subscriptions, Subscription Requests, Redemption Codes, Support, FAQ,
-AI Spending, App Releases) next.
+Log in at `/admin/login` with an existing ADMIN account from the Spring Boot backend.
 
 ## Replacing placeholder screenshots
 

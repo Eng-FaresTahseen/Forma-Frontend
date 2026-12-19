@@ -70,35 +70,35 @@ const SHOWCASE: ShowcaseSlide[] = [
     title: 'Make meal tracking feel easy',
     description:
       'Add a meal in a few taps, or let AI estimate its nutrition. Keep calories and macros together without slowing down your day.',
-    screenshot: 'assets/app-screenshots/add-food.jpg',
+    screenshot: 'assets/app-screenshots/add-food.jpeg',
   },
   {
     eyebrow: 'Workouts',
     title: 'A plan for your next session',
     description:
       'Follow a weekly workout plan, see what is coming up, and open the day\'s session when you are ready to train.',
-    screenshot: 'assets/app-screenshots/workouts.jpg',
+    screenshot: 'assets/app-screenshots/workouts.jpeg',
   },
   {
     eyebrow: 'Shafeq, your AI coach',
     title: 'Get guidance when you need it',
     description:
       'Ask Shafeq about workouts, meals, or your goals and get helpful guidance right inside the app.',
-    screenshot: 'assets/app-screenshots/shafeq.jpg',
+    screenshot: 'assets/app-screenshots/shafeq.jpeg',
   },
   {
     eyebrow: 'Progress',
     title: 'Notice the progress you are making',
     description:
       'Check in on your weight, workouts, nutrition, and water. Clear insights help you spot patterns over time.',
-    screenshot: 'assets/app-screenshots/progress.jpg',
+    screenshot: 'assets/app-screenshots/progress.jpeg',
   },
   {
     eyebrow: 'All in one place',
     title: 'Your fitness essentials, together',
     description:
       'Find your profile, nutrition, community challenges, plans, and help in one simple place.',
-    screenshot: 'assets/app-screenshots/more.jpg',
+    screenshot: 'assets/app-screenshots/more.jpeg',
   },
 ];
 

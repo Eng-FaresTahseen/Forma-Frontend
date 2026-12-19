@@ -58,7 +58,7 @@
       padding: var(--forma-space-4) var(--forma-space-5);
       background: var(--forma-surface);
       border-bottom: 1px solid var(--forma-border);
-      transform: translateY(-120%);
+      transform: translateY(calc(-100% - 76px));
       transition: transform var(--forma-duration-md) var(--forma-ease);
 
       &--open { transform: translateY(0); }

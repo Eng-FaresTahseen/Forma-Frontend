@@ -53,6 +53,10 @@
 
   // Typography
   --forma-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --forma-font-display: 'Bricolage Grotesque', var(--forma-font);
+
+  // Secondary surface (green-black tint, used to break up flat panels)
+  --forma-moss: #151a12;
 
   // Layout
   --forma-max-width: 1200px;
