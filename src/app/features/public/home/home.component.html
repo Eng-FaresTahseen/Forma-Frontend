@@ -2,8 +2,19 @@
   <span class="scroll-progress__bar" [style.width.%]="scrollProgress()"></span>
 </div>
 
-<section class="hero">
+<section
+  class="hero"
+  (mousemove)="onHeroMove($event)"
+  (mouseleave)="onHeroLeave()"
+  [style.--hx.%]="heroX()"
+  [style.--hy.%]="heroY()"
+  [style.--tx]="tiltX()"
+  [style.--ty]="tiltY()"
+>
   <div class="hero__grid-bg" aria-hidden="true"></div>
+  <div class="hero__spotlight" aria-hidden="true"></div>
+  <div class="hero__orb hero__orb--1" aria-hidden="true"></div>
+  <div class="hero__orb hero__orb--2" aria-hidden="true"></div>
   <div class="container hero__row">
     <div class="hero__copy">
       <a href="#shafeq" class="hero__pill">
@@ -103,6 +114,23 @@
   </div>
 </section>
 
+<div class="marquee" aria-label="Forma capabilities">
+  <div class="marquee__track">
+    @for (item of marqueeItems; track $index) {
+      <span class="marquee__item">
+        <span class="marquee__dot" aria-hidden="true"></span>
+        <span>{{ item }}</span>
+      </span>
+    }
+    @for (item of marqueeItems; track 'dup-' + $index) {
+      <span class="marquee__item" aria-hidden="true">
+        <span class="marquee__dot"></span>
+        <span>{{ item }}</span>
+      </span>
+    }
+  </div>
+</div>
+
 <section id="features" class="features">
   <div class="container">
     <div class="section-head" data-reveal>
@@ -118,6 +146,7 @@
           [class.feature-card--featured]="feature.iconKey === 'shafeq'"
           data-reveal
           [style.--reveal-delay]="(i * 75) + 'ms'"
+          (mousemove)="onCardMove($event)"
         >
           <div class="feature-card__icon-wrap">
             @switch (feature.iconKey) {
@@ -173,7 +202,7 @@
 
 <section id="shafeq" class="agent">
   <div class="container">
-    <div class="agent__card" data-reveal>
+    <div class="agent__card" data-reveal="zoom" (mousemove)="onCardMove($event)">
       <div class="agent__glow" aria-hidden="true"></div>
 
       <div class="agent__visual">
@@ -236,7 +265,11 @@
     </div>
 
     @for (slide of showcase; track slide.title; let odd = $odd) {
-      <div class="showcase__row" [class.showcase__row--reverse]="odd" data-reveal>
+      <div
+        class="showcase__row"
+        [class.showcase__row--reverse]="odd"
+        [attr.data-reveal]="odd ? 'right' : 'left'"
+      >
         <div class="showcase__visual">
           <div class="showcase__glow" aria-hidden="true"></div>
           <forma-phone-mockup
@@ -290,7 +323,7 @@
 
 <section id="download" class="download-wrap">
   <div class="container">
-    <div class="download" data-reveal>
+    <div class="download" data-reveal="zoom">
       <div class="download__content">
         <div class="download__brand-row">
           <img

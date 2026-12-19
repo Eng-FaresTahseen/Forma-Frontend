@@ -194,7 +194,19 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   protected readonly showcase = SHOWCASE;
   protected readonly steps = STEPS;
   protected readonly faqs = PUBLIC_FAQS;
+  protected readonly marqueeItems = [
+    'Personalized Workouts',
+    'Shafeq AI Coach',
+    'AI Food Analysis',
+    'Macro & Calorie Tracking',
+    'Progress Insights',
+    'Community Challenges',
+  ];
   protected readonly scrollProgress = signal(0);
+  protected readonly heroX = signal(50);
+  protected readonly heroY = signal(35);
+  protected readonly tiltX = signal(0);
+  protected readonly tiltY = signal(0);
 
   @HostListener('window:scroll')
   protected onWindowScroll(): void {
@@ -206,6 +218,33 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     }
     const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
     this.scrollProgress.set(pct);
+  }
+
+  protected onHeroMove(event: MouseEvent): void {
+    const target = event.currentTarget as HTMLElement | null;
+    if (!target) return;
+    const rect = target.getBoundingClientRect();
+    const rx = (event.clientX - rect.left) / rect.width;
+    const ry = (event.clientY - rect.top) / rect.height;
+    this.heroX.set(Math.round(rx * 100));
+    this.heroY.set(Math.round(ry * 100));
+    this.tiltX.set((rx - 0.5) * 18);
+    this.tiltY.set((ry - 0.5) * 14);
+  }
+
+  protected onHeroLeave(): void {
+    this.heroX.set(70);
+    this.heroY.set(30);
+    this.tiltX.set(0);
+    this.tiltY.set(0);
+  }
+
+  protected onCardMove(event: MouseEvent): void {
+    const card = event.currentTarget as HTMLElement | null;
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+    card.style.setProperty('--my', `${event.clientY - rect.top}px`);
   }
 
   ngAfterViewInit(): void {
