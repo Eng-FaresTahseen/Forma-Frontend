@@ -2,12 +2,13 @@
   <header class="pub-nav">
     <div class="container pub-nav__row">
       <a href="/" class="pub-nav__brand">
-        <span class="pub-nav__mark">F</span>
-        <span>forma</span>
+        <img src="assets/brand/forma-icon.png" alt="Forma logo" class="pub-nav__mark" width="34" height="34" />
+        <span class="pub-nav__wordmark">forma</span>
       </a>
 
       <nav class="pub-nav__links" [class.pub-nav__links--open]="menuOpen()">
         <a href="#features" (click)="closeMenu()">Features</a>
+        <a href="#shafeq" (click)="closeMenu()">Shafeq AI</a>
         <a href="#how-it-works" (click)="closeMenu()">How It Works</a>
         <a href="#download" (click)="closeMenu()">Download</a>
         <a href="#faq" (click)="closeMenu()">FAQ</a>
@@ -25,11 +26,25 @@
 
   <footer class="pub-footer">
     <div class="container pub-footer__row">
-      <div class="pub-nav__brand">
-        <span class="pub-nav__mark">F</span>
-        <span>forma</span>
+      <div class="pub-footer__brand-col">
+        <a href="/" class="pub-nav__brand">
+          <img src="assets/brand/forma-icon.png" alt="Forma logo" class="pub-nav__mark" width="32" height="32" />
+          <span class="pub-nav__wordmark">forma</span>
+        </a>
+        <p class="pub-footer__tagline">Your AI-powered fitness coach for training, nutrition, and steady progress.</p>
       </div>
+
+      <div class="pub-footer__links">
+        <a href="#features">Features</a>
+        <a href="#shafeq">Shafeq AI</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#download">Download</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+    <div class="container pub-footer__bottom">
       <p>&copy; 2026 Forma. All rights reserved.</p>
+      <p>Built for Android with Flutter</p>
     </div>
   </footer>
 </div>

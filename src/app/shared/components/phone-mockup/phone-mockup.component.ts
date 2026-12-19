@@ -18,7 +18,7 @@ import { Component, Input, signal } from '@angular/core';
           <img [src]="src" [alt]="alt" (error)="loadFailed.set(true)" />
         } @else {
           <div class="phone__fallback">
-            <span class="phone__fallback-mark">F</span>
+            <img src="assets/brand/forma-icon.png" alt="Forma" class="phone__fallback-mark" width="52" height="52" />
             <span>{{ fallbackLabel }}</span>
           </div>
         }

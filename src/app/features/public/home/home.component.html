@@ -1,54 +1,257 @@
 <section class="hero">
+  <div class="hero__grid-bg" aria-hidden="true"></div>
   <div class="container hero__row">
     <div class="hero__copy">
-      <h1>Train, eat, and track it all with one coach in your pocket.</h1>
+      <a href="#shafeq" class="hero__pill">
+        <img
+          src="assets/brand/shafiq-avatar.jpg"
+          alt="Shafeq AI coach"
+          class="hero__pill-avatar"
+          width="24"
+          height="24"
+        />
+        <span>Meet <strong>Shafeq</strong> — Your AI Fitness Coach</span>
+        <span class="hero__pill-dot" aria-hidden="true"></span>
+      </a>
+
+      <h1>Train, eat, and track it all with <span class="text-lime">one coach</span> in your pocket.</h1>
+
       <p class="hero__sub">
         Forma pairs a personalized workout and nutrition plan with Shafeq, an
-        AI coach that answers your questions as your routine changes.
+        AI coach that adapts its guidance as your routine changes.
       </p>
+
       <div class="hero__actions">
-        <a href="#download" class="btn btn-primary">Download Android</a>
+        <a href="#download" class="btn btn-primary hero__cta">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4" />
+            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+          </svg>
+          <span>Download Android</span>
+        </a>
         <a href="#features" class="btn btn-secondary">Explore features</a>
+      </div>
+
+      <div class="hero__highlights">
+        <div class="hero__highlight">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <span>Personalized plans</span>
+        </div>
+        <div class="hero__highlight">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <span>AI food analysis</span>
+        </div>
+        <div class="hero__highlight">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <span>Progress insights</span>
+        </div>
       </div>
     </div>
 
     <div class="hero__visual">
-      <forma-phone-mockup
-        size="lg"
-        src="assets/app-screenshots/home.jpeg"
-        alt="Forma home screen"
-        fallbackLabel="Forma home screen"
-      />
+      <div class="hero__phone-glow" aria-hidden="true"></div>
+      <div class="hero__phone-wrap">
+        <forma-phone-mockup
+          size="lg"
+          src="assets/app-screenshots/home.jpeg"
+          alt="Forma home screen"
+          fallbackLabel="Forma home screen"
+        />
+
+        <div class="hero__float-card hero__float-card--agent">
+          <img
+            src="assets/brand/shafiq-avatar.jpg"
+            alt="Shafeq AI"
+            class="hero__float-avatar"
+            width="40"
+            height="40"
+          />
+          <div class="hero__float-body">
+            <span class="hero__float-title">
+              Shafeq AI
+              <span class="hero__online-dot" aria-hidden="true"></span>
+            </span>
+            <span class="hero__float-text">Ready for today's session</span>
+          </div>
+        </div>
+
+        <div class="hero__float-card hero__float-card--brand">
+          <img
+            src="assets/brand/forma-icon.png"
+            alt="Forma icon"
+            class="hero__float-icon"
+            width="36"
+            height="36"
+          />
+          <div class="hero__float-body">
+            <span class="hero__float-title">Forma App</span>
+            <span class="hero__float-text">Workouts &amp; nutrition</span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <section id="features" class="features">
-  <div class="container features__row">
-    <h2 class="features__heading">Built around how you actually train</h2>
-    <div class="features__list">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-kicker">Features</span>
+      <h2>Built around how you actually train</h2>
+      <p>Everything you need to plan workouts, track meals, and stay consistent — without switching between five apps.</p>
+    </div>
+
+    <div class="features__grid">
       @for (feature of features; track feature.title) {
-        <div class="feature-row">
-          <span class="feature-row__glyph" aria-hidden="true">{{ feature.icon }}</span>
-          <div class="feature-row__copy">
-            <h3>{{ feature.title }}</h3>
-            <p>{{ feature.description }}</p>
+        <article class="feature-card" [class.feature-card--featured]="feature.iconKey === 'shafeq'">
+          <div class="feature-card__icon-wrap">
+            @switch (feature.iconKey) {
+              @case ('shafeq') {
+                <img
+                  src="assets/brand/shafiq-avatar.jpg"
+                  alt="Shafeq AI avatar"
+                  class="feature-card__avatar"
+                  width="44"
+                  height="44"
+                />
+              }
+              @case ('workout') {
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11" />
+                </svg>
+              }
+              @case ('nutrition') {
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 21c4.97 0 9-4.03 9-9H3c0 4.97 4.03 9 9 9Z" />
+                  <path d="M7 12c0-2.76 2.24-5 5-5s5 2.24 5 5" />
+                  <path d="M12 7V4" />
+                </svg>
+              }
+              @case ('camera') {
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                  <circle cx="12" cy="13" r="4" />
+                </svg>
+              }
+              @case ('progress') {
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                </svg>
+              }
+              @case ('community') {
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              }
+            }
+          </div>
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.description }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section id="shafeq" class="agent">
+  <div class="container">
+    <div class="agent__card">
+      <div class="agent__glow" aria-hidden="true"></div>
+
+      <div class="agent__visual">
+        <div class="agent__avatar-frame">
+          <img
+            src="assets/brand/shafiq-avatar.jpg"
+            alt="Shafeq AI fitness coach"
+            class="agent__avatar"
+            width="280"
+            height="280"
+          />
+          <span class="agent__badge">
+            <span class="hero__online-dot" aria-hidden="true"></span>
+            AI Coach Inside Forma
+          </span>
+        </div>
+      </div>
+
+      <div class="agent__copy">
+        <span class="section-kicker">Meet Shafeq</span>
+        <h2>Your always-on AI coaching partner.</h2>
+        <p class="agent__lead">
+          Shafeq lives right inside Forma and understands your workouts, meals, and goals — so every answer fits the routine you're actually following.
+        </p>
+
+        <div class="agent__caps">
+          <div class="agent__cap">
+            <span class="agent__cap-dot" aria-hidden="true"></span>
+            <span>Adjust workouts when your schedule shifts</span>
+          </div>
+          <div class="agent__cap">
+            <span class="agent__cap-dot" aria-hidden="true"></span>
+            <span>Get instant meal &amp; macro feedback</span>
+          </div>
+          <div class="agent__cap">
+            <span class="agent__cap-dot" aria-hidden="true"></span>
+            <span>Clear answers grounded in your own data</span>
           </div>
         </div>
-      }
+
+        <div class="agent__preview">
+          <div class="agent__bubble agent__bubble--user">
+            "Short on time today — what should I focus on for upper body?"
+          </div>
+          <div class="agent__bubble agent__bubble--ai">
+            <img src="assets/brand/shafiq-avatar.jpg" alt="" width="24" height="24" aria-hidden="true" />
+            <span>Keep your top 3 compound lifts today and trim accessory sets so you finish strong in 35 minutes.</span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="showcase">
   <div class="container">
+    <div class="section-head">
+      <span class="section-kicker">Inside the App</span>
+      <h2>Designed for speed between sets</h2>
+    </div>
+
     @for (slide of showcase; track slide.title; let odd = $odd) {
       <div class="showcase__row" [class.showcase__row--reverse]="odd">
         <div class="showcase__visual">
-          <forma-phone-mockup [src]="slide.screenshot" [alt]="'Forma app: ' + slide.eyebrow" [fallbackLabel]="slide.eyebrow" />
+          <div class="showcase__glow" aria-hidden="true"></div>
+          <forma-phone-mockup
+            [src]="slide.screenshot"
+            [alt]="'Forma app: ' + slide.eyebrow"
+            [fallbackLabel]="slide.eyebrow"
+          />
         </div>
         <div class="showcase__copy">
-          <span class="showcase__eyebrow"><span class="showcase__dot" aria-hidden="true"></span>{{ slide.eyebrow }}</span>
+          <span class="showcase__index">{{ slide.index }}</span>
+          <span class="showcase__eyebrow">
+            @if (slide.isShafeq) {
+              <img
+                src="assets/brand/shafiq-avatar.jpg"
+                alt="Shafeq AI"
+                class="showcase__mini-avatar"
+                width="22"
+                height="22"
+              />
+            } @else {
+              <span class="showcase__dot" aria-hidden="true"></span>
+            }
+            {{ slide.eyebrow }}
+          </span>
           <h3>{{ slide.title }}</h3>
           <p>{{ slide.description }}</p>
         </div>
@@ -59,11 +262,15 @@
 
 <section id="how-it-works" class="how">
   <div class="container">
-    <h2>How Forma works</h2>
+    <div class="section-head">
+      <span class="section-kicker">How It Works</span>
+      <h2>From setup to steady progress</h2>
+    </div>
+
     <div class="how__grid">
       @for (step of steps; track step.title; let i = $index) {
         <div class="how__step">
-          <span class="how__index">{{ i + 1 }}</span>
+          <span class="how__index">0{{ i + 1 }}</span>
           <h3>{{ step.title }}</h3>
           <p>{{ step.description }}</p>
         </div>
@@ -72,28 +279,55 @@
   </div>
 </section>
 
-<section id="download" class="download">
-  <div class="container download__row">
-    <div>
-      <h2>Bring Forma along.</h2>
-      <p>
-        Find the latest Forma Android release and download it directly to
-        your device.
-      </p>
-      @if (androidUrl) {
-        <a [href]="androidUrl" class="btn btn-primary">Download Forma</a>
-      } @else {
-        <p class="download__unavailable">
-          The Android download isn't configured yet. Check back soon.
+<section id="download" class="download-wrap">
+  <div class="container">
+    <div class="download">
+      <div class="download__content">
+        <div class="download__brand-row">
+          <img
+            src="assets/brand/forma-icon.png"
+            alt="Forma logo"
+            class="download__icon"
+            width="52"
+            height="52"
+          />
+          <span class="download__label">Available on Android</span>
+        </div>
+        <h2>Bring Forma along.</h2>
+        <p>
+          Find the latest Forma Android release and download it directly to
+          your device to start training with Shafeq.
         </p>
-      }
+        @if (androidUrl) {
+          <a [href]="androidUrl" class="btn download__btn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0l-4-4m4 4l4-4" />
+              <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+            </svg>
+            <span>Download Forma</span>
+          </a>
+        } @else {
+          <p class="download__unavailable">
+            The Android download isn't configured yet. Check back soon.
+          </p>
+        }
+      </div>
+
+      <div class="download__decor" aria-hidden="true">
+        <img src="assets/brand/shafiq-avatar.jpg" alt="" class="download__decor-avatar" />
+      </div>
     </div>
   </div>
 </section>
 
 <section id="faq" class="faq">
-  <div class="container">
-    <h2>Frequently asked questions</h2>
+  <div class="container faq__row">
+    <div class="faq__intro">
+      <span class="section-kicker">FAQ</span>
+      <h2>Frequently asked questions</h2>
+      <p>Quick answers about Forma, Shafeq AI, privacy, and getting started on Android.</p>
+    </div>
+
     <div class="faq__list">
       @for (item of faqs; track item.question) {
         <details class="faq__item">

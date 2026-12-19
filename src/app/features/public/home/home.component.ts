@@ -2,17 +2,27 @@ import { Component, inject } from '@angular/core';
 import { RuntimeConfigService } from '../../../core/services/runtime-config.service';
 import { PhoneMockupComponent } from '../../../shared/components/phone-mockup/phone-mockup.component';
 
+type FeatureIconKey =
+  | 'shafeq'
+  | 'workout'
+  | 'nutrition'
+  | 'camera'
+  | 'progress'
+  | 'community';
+
 interface Feature {
   title: string;
   description: string;
-  icon: string;
+  iconKey: FeatureIconKey;
 }
 
 interface ShowcaseSlide {
+  index: string;
   eyebrow: string;
   title: string;
   description: string;
   screenshot: string | null; // public/assets/app-screenshots/<file>, null = fallback
+  isShafeq?: boolean;
 }
 
 interface Step {
@@ -27,37 +37,37 @@ interface FaqItem {
 
 const FEATURES: Feature[] = [
   {
-    icon: '🤖',
+    iconKey: 'shafeq',
     title: 'Shafeq, your AI fitness coach',
     description:
       'Ask about workouts, meals, or your goals and get guidance right inside the app, built around your own data.',
   },
   {
-    icon: '🏋️',
+    iconKey: 'workout',
     title: 'Personalized workout plans',
     description:
       'A weekly plan built around your schedule, with a clear session to open whenever you are ready to train.',
   },
   {
-    icon: '🍽️',
+    iconKey: 'nutrition',
     title: 'Nutrition tracking',
     description:
       'Log meals in a few taps and keep calories and macros together without slowing down your day.',
   },
   {
-    icon: '📷',
+    iconKey: 'camera',
     title: 'Food analysis',
     description:
       'Describe a meal or snap a photo and let AI estimate its nutrition for you.',
   },
   {
-    icon: '📊',
+    iconKey: 'progress',
     title: 'Progress tracking',
     description:
       'Check in on weight, workouts, nutrition, and water. Clear insights help you spot patterns over time.',
   },
   {
-    icon: '👥',
+    iconKey: 'community',
     title: 'Fitness community',
     description:
       'Leaderboards and challenges with your gym crew keep momentum going past day one.',
@@ -66,6 +76,7 @@ const FEATURES: Feature[] = [
 
 const SHOWCASE: ShowcaseSlide[] = [
   {
+    index: '01',
     eyebrow: 'Nutrition',
     title: 'Make meal tracking feel easy',
     description:
@@ -73,20 +84,24 @@ const SHOWCASE: ShowcaseSlide[] = [
     screenshot: 'assets/app-screenshots/add-food.jpeg',
   },
   {
+    index: '02',
     eyebrow: 'Workouts',
     title: 'A plan for your next session',
     description:
-      'Follow a weekly workout plan, see what is coming up, and open the day\'s session when you are ready to train.',
+      "Follow a weekly workout plan, see what is coming up, and open the day's session when you are ready to train.",
     screenshot: 'assets/app-screenshots/workouts.jpeg',
   },
   {
+    index: '03',
     eyebrow: 'Shafeq, your AI coach',
     title: 'Get guidance when you need it',
     description:
       'Ask Shafeq about workouts, meals, or your goals and get helpful guidance right inside the app.',
     screenshot: 'assets/app-screenshots/shafeq.jpeg',
+    isShafeq: true,
   },
   {
+    index: '04',
     eyebrow: 'Progress',
     title: 'Notice the progress you are making',
     description:
@@ -94,6 +109,7 @@ const SHOWCASE: ShowcaseSlide[] = [
     screenshot: 'assets/app-screenshots/progress.jpeg',
   },
   {
+    index: '05',
     eyebrow: 'All in one place',
     title: 'Your fitness essentials, together',
     description:

@@ -5,20 +5,22 @@
 :root {
   // Brand
   --forma-lime: #BEF64A;
+  --forma-lime-bright: #CBFF5C;
   --forma-lime-dim: #9FD93B;
   --forma-lime-soft: rgba(190, 246, 74, 0.12);
+  --forma-lime-glow: rgba(190, 246, 74, 0.22);
 
   // Surfaces
-  --forma-bg: #111014;
-  --forma-surface: #1B1920;
-  --forma-surface-2: #221F28;
+  --forma-bg: #0C0C0F;
+  --forma-surface: #141418;
+  --forma-surface-2: #1C1C22;
   --forma-border: rgba(255, 255, 255, 0.08);
-  --forma-border-strong: rgba(255, 255, 255, 0.14);
+  --forma-border-strong: rgba(255, 255, 255, 0.15);
 
   // Text
   --forma-text-primary: #F5F5F7;
-  --forma-text-secondary: #A7A5AE;
-  --forma-text-muted: #726F7A;
+  --forma-text-secondary: #A9A7B2;
+  --forma-text-muted: #767380;
   --forma-text-on-lime: #0E1206;
 
   // Semantic
