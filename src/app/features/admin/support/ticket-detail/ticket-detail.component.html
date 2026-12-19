@@ -1,0 +1,124 @@
+<div class="page-header">
+  <h1>Ticket</h1>
+  <a routerLink="/admin/support" class="btn btn-ghost">← Back to support</a>
+</div>
+
+@if (state() === 'loading') {
+  <div class="skeleton-row"></div>
+} @else if (state() === 'error') {
+  <div class="error-state">
+    <p>Couldn't load this ticket.</p>
+    <button class="btn btn-secondary" (click)="load()">Try again</button>
+  </div>
+} @else {
+  @if (detail(); as d) {
+  <div class="panel" style="margin-bottom: var(--forma-space-5);">
+    <div class="panel__header">
+      <div>
+        <div class="panel__title">{{ d.ticket.subject }}</div>
+        <span class="page-header__meta">
+          {{ d.ticket.requester.name }} ({{ d.ticket.requester.email }}) ·
+          {{ d.ticket.category }} · opened {{ d.ticket.createdAt | slice:0:10 }}
+        </span>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <label>
+        Status
+        <select [ngModel]="d.ticket.status" (ngModelChange)="setStatus($event)">
+          <option value="OPEN">Open</option>
+          <option value="IN_PROGRESS">In progress</option>
+          <option value="RESOLVED">Resolved</option>
+          <option value="CLOSED">Closed</option>
+        </select>
+      </label>
+      <label>
+        Assignee
+        <select
+          [ngModel]="d.ticket.assignedAdminId ?? ''"
+          (ngModelChange)="setAssignee($event)"
+        >
+          <option value="">Unassigned</option>
+          @for (a of admins(); track a.id) {
+            <option [value]="a.id">{{ a.name }}</option>
+          }
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <!-- Customer conversation -->
+  <div class="panel" style="margin-bottom: var(--forma-space-5);">
+    <div class="panel__title">Conversation</div>
+    @if (messagesState() === 'loading') {
+      <div class="skeleton-row"></div>
+    } @else if (messagesState() === 'error') {
+      <div class="error-state">
+        <p>Couldn't load messages.</p>
+        <button class="btn btn-secondary" (click)="loadMessages()">Try again</button>
+      </div>
+    } @else {
+      <div style="display:flex; flex-direction:column; gap: var(--forma-space-3); max-height: 420px; overflow-y:auto;">
+        @for (m of messages(); track m.id) {
+          <div
+            class="card"
+            [style.alignSelf]="m.authorSide === 'ADMIN' ? 'flex-end' : 'flex-start'"
+            [style.background]="m.authorSide === 'ADMIN' ? 'var(--forma-lime-soft)' : 'var(--forma-surface-2)'"
+            style="max-width: 70%; padding: var(--forma-space-3);"
+          >
+            <div class="page-header__meta">{{ m.authorSide }} · {{ m.createdAt | slice:0:16 }}</div>
+            <div>{{ m.body }}</div>
+          </div>
+        } @empty {
+          <div class="empty-state">No messages yet.</div>
+        }
+      </div>
+    }
+
+    <div class="filter-bar" style="margin-top: var(--forma-space-3);">
+      <textarea
+        [(ngModel)]="replyBody"
+        placeholder="Reply to the customer…"
+        rows="2"
+        style="flex:1; min-width:240px; background: var(--forma-surface-2); border:1px solid var(--forma-border-strong); border-radius: var(--forma-radius-sm); padding:8px 10px; font-family:inherit;"
+      ></textarea>
+      <button class="btn btn-primary" [disabled]="sendingReply() || !replyBody.trim()" (click)="sendReply()">
+        {{ sendingReply() ? 'Sending…' : 'Send reply' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Internal notes — visually distinct, never shown to the customer -->
+  <div class="panel" style="border-color: var(--forma-warning); background: var(--forma-warning-bg);">
+    <div class="panel__title" style="color: var(--forma-warning);">
+      Internal notes (admins only — never visible to the customer)
+    </div>
+    @if (notesState() === 'loading') {
+      <div class="skeleton-row"></div>
+    } @else {
+      <div style="display:flex; flex-direction:column; gap: var(--forma-space-2);">
+        @for (n of notes(); track n.id) {
+          <div class="card" style="background: var(--forma-surface); border-color: var(--forma-warning);">
+            <div class="page-header__meta">{{ n.createdAt | slice:0:16 }}</div>
+            <div>{{ n.body }}</div>
+          </div>
+        } @empty {
+          <div class="empty-state">No internal notes yet.</div>
+        }
+      </div>
+    }
+    <div class="filter-bar" style="margin-top: var(--forma-space-3);">
+      <textarea
+        [(ngModel)]="noteBody"
+        placeholder="Add an internal note…"
+        rows="2"
+        style="flex:1; min-width:240px; background: var(--forma-surface); border:1px solid var(--forma-border-strong); border-radius: var(--forma-radius-sm); padding:8px 10px; font-family:inherit;"
+      ></textarea>
+      <button class="btn btn-secondary" [disabled]="sendingNote() || !noteBody.trim()" (click)="sendNote()">
+        {{ sendingNote() ? 'Saving…' : 'Add note' }}
+      </button>
+    </div>
+  </div>
+}
+}

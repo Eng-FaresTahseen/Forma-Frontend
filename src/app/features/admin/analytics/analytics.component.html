@@ -1,0 +1,137 @@
+<div class="page-header">
+  <h1>Analytics</h1>
+</div>
+
+<div class="panel" style="margin-bottom: var(--forma-space-5);">
+  <div class="filter-bar">
+    <label>
+      From
+      <input type="date" [(ngModel)]="from" />
+    </label>
+    <label>
+      To
+      <input type="date" [(ngModel)]="to" />
+    </label>
+    <label>
+      AI provider
+      <select [(ngModel)]="provider">
+        <option value="">All</option>
+        <option value="GROQ">Groq</option>
+        <option value="OPENROUTER">OpenRouter</option>
+        <option value="GEMINI">Gemini</option>
+      </select>
+    </label>
+    <label>
+      Registrations granularity
+      <select [(ngModel)]="granularity">
+        <option value="day">Day</option>
+        <option value="week">Week</option>
+        <option value="month">Month</option>
+      </select>
+    </label>
+    <button class="btn btn-primary" (click)="applyFilters()">Apply</button>
+  </div>
+</div>
+
+<!-- AI analytics -->
+<div class="panel" style="margin-bottom: var(--forma-space-5);">
+  <div class="panel__header">
+    <span class="panel__title">AI usage</span>
+    @if (ai(); as a) {
+      <span class="page-header__meta">{{ a.range.from }} → {{ a.range.to }}</span>
+    }
+  </div>
+
+  @if (aiState() === 'loading') {
+    <div class="skeleton-row"></div>
+  } @else if (aiState() === 'error') {
+    <div class="error-state">
+      <p>Couldn't load AI analytics.</p>
+      <button class="btn btn-secondary" (click)="applyFilters()">Try again</button>
+    </div>
+  } @else {
+  @if (ai(); as a) {
+    <div class="stat-grid">
+      <div class="stat-card">
+        <span class="stat-card__label">Attempts</span>
+        <span class="stat-card__value">{{ a.totals.attempts }}</span>
+        <span class="stat-card__sub">{{ a.totals.successfulAttempts }} ok · {{ a.totals.failedAttempts }} failed</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__label">Input / output tokens</span>
+        <span class="stat-card__value">{{ a.totals.inputTokens }} / {{ a.totals.outputTokens }}</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__label">Avg latency</span>
+        <span class="stat-card__value">{{ a.totals.avgLatencyMs }}ms</span>
+        <span class="stat-card__sub">{{ a.totals.avgSuccessLatencyMs }}ms on success</span>
+      </div>
+    </div>
+
+    @if (a.notes.length) {
+      <div class="page-header__meta">
+        @for (note of a.notes; track note) { <div>{{ note }}</div> }
+      </div>
+    }
+
+    @if (a.byProvider.length) {
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Provider</th><th>Attempts</th><th>Success</th><th>Failed</th>
+              <th>Input tok</th><th>Output tok</th><th>Avg latency</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of a.byProvider; track row.key) {
+              <tr>
+                <td>{{ row.key }}</td>
+                <td>{{ row.attempts }}</td>
+                <td>{{ row.successfulAttempts }}</td>
+                <td>{{ row.failedAttempts }}</td>
+                <td>{{ row.inputTokens }}</td>
+                <td>{{ row.outputTokens }}</td>
+                <td>{{ row.avgLatencyMs }}ms</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="empty-state">No per-provider breakdown for this range.</div>
+    }
+  }
+  }
+</div>
+
+<!-- Registrations -->
+<div class="panel">
+  <div class="panel__header">
+    <span class="panel__title">Registrations</span>
+    @if (registrations(); as r) {
+      <span class="page-header__meta">{{ r.total }} total · {{ r.granularity }}</span>
+    }
+  </div>
+
+  @if (regState() === 'loading') {
+    <div class="skeleton-row"></div>
+  } @else if (regState() === 'error') {
+    <div class="error-state">
+      <p>Couldn't load registrations.</p>
+      <button class="btn btn-secondary" (click)="applyFilters()">Try again</button>
+    </div>
+  } @else if (regBars().length) {
+    <div class="bar-chart">
+      @for (bar of regBars(); track bar.bucketStart) {
+        <div
+          class="bar-chart__bar"
+          [style.height.%]="bar.heightPct"
+          [title]="bar.bucketStart + ': ' + bar.registrations"
+        ></div>
+      }
+    </div>
+  } @else {
+    <div class="empty-state">No registrations in this range.</div>
+  }
+</div>

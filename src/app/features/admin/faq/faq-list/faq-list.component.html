@@ -1,0 +1,84 @@
+<div class="page-header">
+  <h1>FAQ</h1>
+  <a routerLink="new" class="btn btn-primary">+ New FAQ</a>
+</div>
+
+<div class="panel" style="margin-bottom: var(--forma-space-5);">
+  <div class="filter-bar">
+    <label>
+      Category
+      <select [(ngModel)]="category">
+        <option value="">All</option>
+        <option value="GENERAL">General</option>
+        <option value="ACCOUNT">Account</option>
+        <option value="SUBSCRIPTION">Subscription</option>
+        <option value="WORKOUT">Workout</option>
+        <option value="NUTRITION">Nutrition</option>
+        <option value="AI_COACH">AI Coach</option>
+        <option value="PRIVACY">Privacy</option>
+        <option value="OTHER">Other</option>
+      </select>
+    </label>
+    <label>
+      Active
+      <select [(ngModel)]="active">
+        <option value="">All</option>
+        <option value="true">Active</option>
+        <option value="false">Inactive</option>
+      </select>
+    </label>
+    <button class="btn btn-primary" (click)="search()">Search</button>
+  </div>
+</div>
+
+<div class="panel">
+  @if (state() === 'loading') {
+    <div class="skeleton-row"></div>
+  } @else if (state() === 'error') {
+    <div class="error-state">
+      <p>Couldn't load FAQs.</p>
+      <button class="btn btn-secondary" (click)="load()">Try again</button>
+    </div>
+  } @else {
+  @if (result(); as r) {
+    @if (r.items.length) {
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Order</th><th>Question</th><th>Category</th><th>Active</th><th>Updated</th><th></th></tr>
+          </thead>
+          <tbody>
+            @for (f of r.items; track f.id) {
+              <tr>
+                <td>{{ f.displayOrder }}</td>
+                <td>{{ f.question }}</td>
+                <td>{{ f.category }}</td>
+                <td>
+                  <span class="badge" [class.badge--success]="f.active" [class.badge--danger]="!f.active">
+                    {{ f.active ? 'Active' : 'Inactive' }}
+                  </span>
+                </td>
+                <td>{{ f.updatedAt | slice:0:10 }}</td>
+                <td style="display:flex; gap:6px;">
+                  <a class="btn btn-ghost" [routerLink]="[f.id, 'edit']">Edit</a>
+                  <button class="btn btn-ghost" (click)="toggleActive(f)">
+                    {{ f.active ? 'Deactivate' : 'Activate' }}
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <forma-pagination
+        [page]="page()"
+        [totalPages]="r.totalPages"
+        [totalItems]="r.totalItems"
+        (pageChange)="goToPage($event)"
+      />
+    } @else {
+      <div class="empty-state">No FAQs match these filters.</div>
+    }
+  }
+  }
+</div>

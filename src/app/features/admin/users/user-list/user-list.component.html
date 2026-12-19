@@ -1,0 +1,106 @@
+<div class="page-header">
+  <h1>Users</h1>
+</div>
+
+<div class="panel" style="margin-bottom: var(--forma-space-5);">
+  <div class="filter-bar">
+    <label>
+      Search
+      <input type="text" placeholder="Name or email" [(ngModel)]="q" (keyup.enter)="search()" />
+    </label>
+    <label>
+      Plan
+      <select [(ngModel)]="plan">
+        <option value="">All</option>
+        <option value="FREE">Free</option>
+        <option value="PRO">Pro</option>
+        <option value="MAX">Max</option>
+      </select>
+    </label>
+    <label>
+      Subscription
+      <select [(ngModel)]="subscription">
+        <option value="">All</option>
+        <option value="ACTIVE">Active</option>
+        <option value="EXPIRED">Expired</option>
+        <option value="NONE">None</option>
+      </select>
+    </label>
+    <label>
+      Role
+      <select [(ngModel)]="role">
+        <option value="">All</option>
+        <option value="USER">User</option>
+        <option value="ADMIN">Admin</option>
+      </select>
+    </label>
+    <button class="btn btn-primary" (click)="search()">Search</button>
+  </div>
+</div>
+
+<div class="panel">
+  @if (state() === 'loading') {
+    <div class="skeleton-row"></div>
+  } @else if (state() === 'error') {
+    <div class="error-state">
+      <p>Couldn't load users.</p>
+      <button class="btn btn-secondary" (click)="load()">Try again</button>
+    </div>
+  } @else {
+  @if (result(); as r) {
+    @if (r.items.length) {
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th class="data-table__sortable" (click)="setSort('name')">
+                Name {{ sort() === 'name' ? (dir() === 'ASC' ? '▲' : '▼') : '' }}
+              </th>
+              <th class="data-table__sortable" (click)="setSort('email')">
+                Email {{ sort() === 'email' ? (dir() === 'ASC' ? '▲' : '▼') : '' }}
+              </th>
+              <th>Role</th><th>Plan</th>
+              <th>Subscription</th>
+              <th class="data-table__sortable" (click)="setSort('subscriptionExpiresAt')">
+                Expires {{ sort() === 'subscriptionExpiresAt' ? (dir() === 'ASC' ? '▲' : '▼') : '' }}
+              </th>
+              <th class="data-table__sortable" (click)="setSort('createdAt')">
+                Joined {{ sort() === 'createdAt' ? (dir() === 'ASC' ? '▲' : '▼') : '' }}
+              </th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (u of r.items; track u.id) {
+              <tr>
+                <td>{{ u.name }}</td>
+                <td>{{ u.email }}</td>
+                <td><span class="badge">{{ u.role }}</span></td>
+                <td>{{ u.plan }}</td>
+                <td>
+                  <span
+                    class="badge"
+                    [class.badge--success]="u.subscriptionState === 'ACTIVE'"
+                    [class.badge--danger]="u.subscriptionState === 'EXPIRED'"
+                  >{{ u.subscriptionState }}</span>
+                </td>
+                <td>{{ u.subscriptionExpiresAt || '—' }}</td>
+                <td>{{ u.createdAt | slice:0:10 }}</td>
+                <td><a class="btn btn-ghost" [routerLink]="[u.id]">View</a></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <forma-pagination
+        [page]="page()"
+        [totalPages]="r.totalPages"
+        [totalItems]="r.totalItems"
+        (pageChange)="goToPage($event)"
+      />
+    } @else {
+      <div class="empty-state">No users match these filters.</div>
+    }
+  }
+  }
+</div>

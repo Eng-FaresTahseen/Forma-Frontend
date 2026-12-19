@@ -1,0 +1,71 @@
+<div class="page-header">
+  <h1>Subscription audit</h1>
+  <a routerLink="/admin/subscriptions" class="btn btn-ghost">← Back to subscriptions</a>
+</div>
+
+@if (state() === 'loading') {
+  <div class="skeleton-row"></div>
+} @else if (state() === 'error') {
+  <div class="error-state">
+    <p>Couldn't load this subscription.</p>
+    <button class="btn btn-secondary" (click)="load()">Try again</button>
+  </div>
+} @else {
+  @if (detail(); as d) {
+  <div class="stat-grid" style="margin-bottom: var(--forma-space-5);">
+    <div class="stat-card">
+      <span class="stat-card__label">User</span>
+      <span class="stat-card__value" style="font-size:18px;">{{ d.subscription.user.name }}</span>
+      <span class="stat-card__sub">{{ d.subscription.user.email }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__label">Plan / interval</span>
+      <span class="stat-card__value" style="font-size:18px;">{{ d.subscription.plan }} · {{ d.subscription.billingInterval }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__label">Status</span>
+      <span class="stat-card__value" style="font-size:18px;">{{ d.subscription.status }}</span>
+      <span class="stat-card__sub">Source: {{ d.subscription.source }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__label">Period</span>
+      <span class="stat-card__value" style="font-size:16px;">
+        {{ d.subscription.periodStart | slice:0:10 }} → {{ d.subscription.periodEnd | slice:0:10 }}
+      </span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__label">Price</span>
+      <span class="stat-card__value" style="font-size:18px;">
+        {{ d.subscription.priceAmount }} {{ d.subscription.priceCurrency }}
+      </span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel__title">Audit trail</div>
+    @if (d.audit.length) {
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Action</th><th>Previous</th><th>New</th><th>Price</th><th>Note</th><th>Date</th></tr>
+          </thead>
+          <tbody>
+            @for (a of d.audit; track a.id) {
+              <tr>
+                <td>{{ a.action }}</td>
+                <td>{{ a.previousPlan }} @if (a.previousExpiresAt) { ({{ a.previousExpiresAt | slice:0:10 }}) }</td>
+                <td>{{ a.newPlan }} @if (a.newExpiresAt) { ({{ a.newExpiresAt | slice:0:10 }}) }</td>
+                <td>{{ a.priceAmount }} {{ a.priceCurrency }}</td>
+                <td>{{ a.note || '—' }}</td>
+                <td>{{ a.createdAt | slice:0:10 }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="empty-state">No audit entries yet.</div>
+    }
+  </div>
+}
+}

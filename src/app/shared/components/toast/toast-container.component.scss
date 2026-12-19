@@ -1,0 +1,34 @@
+.forma-toasts {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.forma-toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 260px;
+  max-width: 380px;
+  padding: 14px 16px;
+  border-radius: var(--forma-radius-md);
+  background: var(--forma-surface-2);
+  border: 1px solid var(--forma-border-strong);
+  box-shadow: var(--forma-shadow-md);
+  color: var(--forma-text-primary);
+  font-size: 14px;
+
+  button {
+    margin-left: auto;
+    color: var(--forma-text-muted);
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  &--success { border-color: var(--forma-lime); }
+  &--error { border-color: var(--forma-danger); }
+}

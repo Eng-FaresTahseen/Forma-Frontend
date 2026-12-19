@@ -1,0 +1,171 @@
+import { Component, inject } from '@angular/core';
+import { RuntimeConfigService } from '../../../core/services/runtime-config.service';
+import { PhoneMockupComponent } from '../../../shared/components/phone-mockup/phone-mockup.component';
+
+interface Feature {
+  title: string;
+  description: string;
+  icon: string;
+}
+
+interface ShowcaseSlide {
+  eyebrow: string;
+  title: string;
+  description: string;
+  screenshot: string | null; // public/assets/app-screenshots/<file>, null = fallback
+}
+
+interface Step {
+  title: string;
+  description: string;
+}
+
+interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+const FEATURES: Feature[] = [
+  {
+    icon: '🤖',
+    title: 'Shafeq, your AI fitness coach',
+    description:
+      'Ask about workouts, meals, or your goals and get guidance right inside the app, built around your own data.',
+  },
+  {
+    icon: '🏋️',
+    title: 'Personalized workout plans',
+    description:
+      'A weekly plan built around your schedule, with a clear session to open whenever you are ready to train.',
+  },
+  {
+    icon: '🍽️',
+    title: 'Nutrition tracking',
+    description:
+      'Log meals in a few taps and keep calories and macros together without slowing down your day.',
+  },
+  {
+    icon: '📷',
+    title: 'Food analysis',
+    description:
+      'Describe a meal or snap a photo and let AI estimate its nutrition for you.',
+  },
+  {
+    icon: '📊',
+    title: 'Progress tracking',
+    description:
+      'Check in on weight, workouts, nutrition, and water. Clear insights help you spot patterns over time.',
+  },
+  {
+    icon: '👥',
+    title: 'Fitness community',
+    description:
+      'Leaderboards and challenges with your gym crew keep momentum going past day one.',
+  },
+];
+
+const SHOWCASE: ShowcaseSlide[] = [
+  {
+    eyebrow: 'Nutrition',
+    title: 'Make meal tracking feel easy',
+    description:
+      'Add a meal in a few taps, or let AI estimate its nutrition. Keep calories and macros together without slowing down your day.',
+    screenshot: 'assets/app-screenshots/add-food.jpg',
+  },
+  {
+    eyebrow: 'Workouts',
+    title: 'A plan for your next session',
+    description:
+      'Follow a weekly workout plan, see what is coming up, and open the day\'s session when you are ready to train.',
+    screenshot: 'assets/app-screenshots/workouts.jpg',
+  },
+  {
+    eyebrow: 'Shafeq, your AI coach',
+    title: 'Get guidance when you need it',
+    description:
+      'Ask Shafeq about workouts, meals, or your goals and get helpful guidance right inside the app.',
+    screenshot: 'assets/app-screenshots/shafeq.jpg',
+  },
+  {
+    eyebrow: 'Progress',
+    title: 'Notice the progress you are making',
+    description:
+      'Check in on your weight, workouts, nutrition, and water. Clear insights help you spot patterns over time.',
+    screenshot: 'assets/app-screenshots/progress.jpg',
+  },
+  {
+    eyebrow: 'All in one place',
+    title: 'Your fitness essentials, together',
+    description:
+      'Find your profile, nutrition, community challenges, plans, and help in one simple place.',
+    screenshot: 'assets/app-screenshots/more.jpg',
+  },
+];
+
+const STEPS: Step[] = [
+  {
+    title: 'Create your account',
+    description: 'Sign up and tell Forma a bit about your goals and schedule.',
+  },
+  {
+    title: 'Get your plan',
+    description:
+      'Receive a personalized workout and nutrition plan built around what you told us.',
+  },
+  {
+    title: 'Train and log as you go',
+    description:
+      "Open today's session, log meals, and ask Shafeq whenever you need guidance.",
+  },
+  {
+    title: 'Track what changes',
+    description:
+      'Watch your progress over weeks, not single days, with clear trends you can act on.',
+  },
+];
+
+// Static FAQ content for the public, unauthenticated landing page.
+// GET /api/admin/faq requires authentication and must never be called here.
+const PUBLIC_FAQS: FaqItem[] = [
+  {
+    question: 'Is Forma free to use?',
+    answer:
+      'Forma has a free plan to get started, with optional paid plans for extended AI coaching and food-analysis usage.',
+  },
+  {
+    question: 'What is Shafeq?',
+    answer:
+      'Shafeq is the AI coach built into Forma. Ask it about your workouts, meals, or goals and it responds with guidance based on your own data.',
+  },
+  {
+    question: 'Which platforms does Forma support?',
+    answer: 'Forma is currently available as an Android app, built with Flutter.',
+  },
+  {
+    question: 'Is my data private?',
+    answer:
+      'Your workout, nutrition, and progress data is tied to your account and is not shared publicly.',
+  },
+  {
+    question: 'How do I get help if something goes wrong?',
+    answer:
+      'You can reach support from inside the app, where our team can see your account and ticket history.',
+  },
+];
+
+@Component({
+  selector: 'forma-home',
+  standalone: true,
+  imports: [PhoneMockupComponent],
+  templateUrl: './home.component.html',
+  styleUrl: './home.component.scss',
+})
+export class HomeComponent {
+  private readonly config = inject(RuntimeConfigService);
+
+  protected readonly androidUrl = this.config.androidDownloadUrl;
+  protected readonly features = FEATURES;
+  protected readonly showcase = SHOWCASE;
+  protected readonly steps = STEPS;
+  protected readonly faqs = PUBLIC_FAQS;
+}

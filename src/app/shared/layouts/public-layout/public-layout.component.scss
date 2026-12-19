@@ -1,0 +1,107 @@
+.public-shell {
+  min-height: 100vh;
+  background: var(--forma-bg);
+}
+
+.pub-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(17, 16, 20, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--forma-border);
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: var(--forma-space-6);
+    height: 76px;
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 17px;
+  }
+
+  &__mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--forma-lime);
+    color: var(--forma-text-on-lime);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+  }
+
+  &__links {
+    display: flex;
+    align-items: center;
+    gap: var(--forma-space-6);
+    margin-left: var(--forma-space-6);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--forma-text-secondary);
+
+    a:hover { color: var(--forma-text-primary); }
+
+    @media (max-width: 880px) {
+      position: fixed;
+      inset: 76px 0 auto 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--forma-space-2);
+      padding: var(--forma-space-4) var(--forma-space-5);
+      background: var(--forma-surface);
+      border-bottom: 1px solid var(--forma-border);
+      transform: translateY(-120%);
+      transition: transform var(--forma-duration-md) var(--forma-ease);
+
+      &--open { transform: translateY(0); }
+
+      a { padding: 10px 0; width: 100%; }
+    }
+  }
+
+  &__cta {
+    margin-left: auto;
+    @media (max-width: 880px) { display: none; }
+  }
+
+  &__burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    margin-left: auto;
+    padding: 8px;
+
+    span {
+      width: 20px;
+      height: 2px;
+      background: var(--forma-text-primary);
+      border-radius: 2px;
+    }
+
+    @media (max-width: 880px) { display: flex; }
+  }
+}
+
+.pub-footer {
+  border-top: 1px solid var(--forma-border);
+  padding: var(--forma-space-6) 0;
+  margin-top: var(--forma-space-9);
+
+  &__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--forma-space-3);
+
+    p { font-size: 13px; }
+  }
+}

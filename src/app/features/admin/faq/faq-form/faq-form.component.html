@@ -1,0 +1,59 @@
+<div class="page-header">
+  <h1>{{ isEdit ? 'Edit FAQ' : 'New FAQ' }}</h1>
+  <a routerLink="/admin/faq" class="btn btn-ghost">← Back to FAQ</a>
+</div>
+
+@if (state() === 'loading') {
+  <div class="skeleton-row"></div>
+} @else if (state() === 'error') {
+  <div class="error-state">Couldn't load this FAQ.</div>
+} @else {
+  <div class="panel" style="max-width: 640px; gap: var(--forma-space-4);">
+    <label style="display:flex; flex-direction:column; gap:4px;">
+      <span class="stat-card__label">Question</span>
+      <input type="text" [(ngModel)]="question" />
+    </label>
+    <label style="display:flex; flex-direction:column; gap:4px;">
+      <span class="stat-card__label">Answer</span>
+      <textarea
+        [(ngModel)]="answer"
+        rows="5"
+        style="background: var(--forma-surface-2); border:1px solid var(--forma-border-strong); border-radius: var(--forma-radius-sm); padding:8px 10px; font-family:inherit;"
+      ></textarea>
+    </label>
+    <div class="filter-bar">
+      <label>
+        Category
+        <select [(ngModel)]="category">
+          <option value="GENERAL">General</option>
+          <option value="ACCOUNT">Account</option>
+          <option value="SUBSCRIPTION">Subscription</option>
+          <option value="WORKOUT">Workout</option>
+          <option value="NUTRITION">Nutrition</option>
+          <option value="AI_COACH">AI Coach</option>
+          <option value="PRIVACY">Privacy</option>
+          <option value="OTHER">Other</option>
+        </select>
+      </label>
+      <label>
+        Display order
+        <input type="number" [(ngModel)]="displayOrder" />
+      </label>
+      @if (!isEdit) {
+        <label style="flex-direction: row; align-items: center; gap: 6px;">
+          <input type="checkbox" [(ngModel)]="active" style="min-width:auto;" /> Active
+        </label>
+      }
+    </div>
+    <div>
+      <button class="btn btn-primary" [disabled]="submitting()" (click)="submit()">
+        {{ submitting() ? 'Saving…' : (isEdit ? 'Save changes' : 'Create FAQ') }}
+      </button>
+    </div>
+    @if (isEdit) {
+      <span class="page-header__meta">
+        No delete endpoint exists for FAQs — use Activate/Deactivate from the list instead.
+      </span>
+    }
+  </div>
+}

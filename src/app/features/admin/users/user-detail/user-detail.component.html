@@ -1,0 +1,208 @@
+<div class="page-header">
+  <h1>User detail</h1>
+  <a routerLink="/admin/users" class="btn btn-ghost">← Back to users</a>
+</div>
+
+@if (state() === 'loading') {
+  <div class="skeleton-row"></div>
+} @else if (state() === 'error') {
+  <div class="error-state">
+    <p>Couldn't load this user.</p>
+    <button class="btn btn-secondary" (click)="load()">Try again</button>
+  </div>
+} @else {
+  @if (detail(); as d) {
+  <div class="stat-grid" style="margin-bottom: var(--forma-space-5);">
+    <div class="stat-card">
+      <span class="stat-card__label">Name</span>
+      <span class="stat-card__value" style="font-size:18px;">{{ d.user.name }}</span>
+      <span class="stat-card__sub">{{ d.user.email }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__label">Role</span>
+      <span class="stat-card__value" style="font-size:18px;">{{ d.user.role }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__label">Plan</span>
+      <span class="stat-card__value" style="font-size:18px;">{{ d.user.plan }}</span>
+      <span class="stat-card__sub">{{ d.user.subscriptionState }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__label">Subscription expires</span>
+      <span class="stat-card__value" style="font-size:18px;">{{ d.user.subscriptionExpiresAt || '—' }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__label">Joined</span>
+      <span class="stat-card__value" style="font-size:18px;">{{ d.user.createdAt | slice:0:10 }}</span>
+    </div>
+  </div>
+
+  <!-- Subscription action: ACTIVATE / EXTEND / DEACTIVATE -->
+  <div class="panel" style="margin-bottom: var(--forma-space-5);">
+    <div class="panel__title">Manage subscription</div>
+    @if (!confirmingAction()) {
+      <div class="filter-bar">
+        <label>
+          Action
+          <select [(ngModel)]="action">
+            <option value="ACTIVATE">Activate</option>
+            <option value="EXTEND">Extend</option>
+            <option value="DEACTIVATE">Deactivate</option>
+          </select>
+        </label>
+        @if (action !== 'DEACTIVATE') {
+          <label>
+            Duration (days)
+            <input type="number" min="1" [(ngModel)]="durationDays" />
+          </label>
+          <label>
+            Or expires at
+            <input type="date" [(ngModel)]="expiresAt" />
+          </label>
+        }
+        <label>
+          Note
+          <input type="text" [(ngModel)]="note" placeholder="Admin note" />
+        </label>
+        <button class="btn btn-primary" (click)="requestActionConfirm()">Submit</button>
+      </div>
+    } @else {
+      <div class="panel" style="background: var(--forma-surface-2);">
+        <p>
+          Confirm <strong>{{ action }}</strong> for {{ d.user.name }}
+          @if (action !== 'DEACTIVATE') {
+            ({{ durationDays ? durationDays + ' days' : expiresAt }})
+          }?
+        </p>
+        <div class="filter-bar">
+          <button
+            class="btn btn-primary"
+            [disabled]="submittingAction()"
+            (click)="confirmAction()"
+          >
+            {{ submittingAction() ? 'Submitting…' : 'Confirm' }}
+          </button>
+          <button class="btn btn-secondary" (click)="cancelActionConfirm()">Cancel</button>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Term-based activation / plan change -->
+  <div class="panel" style="margin-bottom: var(--forma-space-5);">
+    <div class="panel__title">Activate term / change plan</div>
+    @if (!confirmingTerm()) {
+      <div class="filter-bar">
+        <label>
+          Mode
+          <select [(ngModel)]="termMode">
+            <option value="activate-term">Activate term</option>
+            <option value="change-plan">Change plan</option>
+          </select>
+        </label>
+        <label>
+          Plan
+          <select [(ngModel)]="termPlan">
+            <option value="PRO">Pro</option>
+            <option value="MAX">Max (internal)</option>
+          </select>
+        </label>
+        <label>
+          Billing interval
+          <select [(ngModel)]="termInterval">
+            <option value="MONTHLY">Monthly</option>
+            <option value="ANNUAL">Annual</option>
+          </select>
+        </label>
+        <label>
+          Note
+          <input type="text" [(ngModel)]="termNote" placeholder="Admin note" />
+        </label>
+        <button class="btn btn-primary" (click)="requestTermConfirm()">Submit</button>
+      </div>
+    } @else {
+      <div class="panel" style="background: var(--forma-surface-2);">
+        <p>
+          Confirm <strong>{{ termMode }}</strong> → {{ termPlan }} ({{ termInterval }}) for
+          {{ d.user.name }}? The server decides the final price and dates.
+        </p>
+        <div class="filter-bar">
+          <button
+            class="btn btn-primary"
+            [disabled]="submittingTerm()"
+            (click)="confirmTerm()"
+          >
+            {{ submittingTerm() ? 'Submitting…' : 'Confirm' }}
+          </button>
+          <button class="btn btn-secondary" (click)="cancelTermConfirm()">Cancel</button>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Recent subscription changes -->
+  <div class="panel" style="margin-bottom: var(--forma-space-5);">
+    <div class="panel__title">Recent subscription changes</div>
+    @if (d.recentSubscriptionChanges.length) {
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Action</th><th>Previous</th><th>New</th><th>Note</th><th>Date</th></tr>
+          </thead>
+          <tbody>
+            @for (c of d.recentSubscriptionChanges; track c.id) {
+              <tr>
+                <td>{{ c.action }}</td>
+                <td>{{ c.previousPlan }} @if (c.previousExpiresAt) { ({{ c.previousExpiresAt | slice:0:10 }}) }</td>
+                <td>{{ c.newPlan }} @if (c.newExpiresAt) { ({{ c.newExpiresAt | slice:0:10 }}) }</td>
+                <td>{{ c.note || '—' }}</td>
+                <td>{{ c.createdAt | slice:0:10 }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="empty-state">No subscription changes yet.</div>
+    }
+  </div>
+
+  <!-- Usage -->
+  <div class="panel">
+    <div class="panel__header">
+      <span class="panel__title">Usage (last 30 days)</span>
+      <button class="btn btn-ghost" (click)="loadUsage()">Refresh</button>
+    </div>
+    @if (usageState() === 'loading') {
+      <div class="skeleton-row"></div>
+    } @else if (usageState() === 'error') {
+      <div class="error-state">
+        <p>Couldn't load usage.</p>
+        <button class="btn btn-secondary" (click)="loadUsage()">Try again</button>
+      </div>
+    } @else {
+      @if (usage(); as u) {
+      <div class="stat-grid">
+        <div class="stat-card">
+          <span class="stat-card__label">AI attempts</span>
+          <span class="stat-card__value">{{ u.ai.attempts }}</span>
+          <span class="stat-card__sub">{{ u.ai.successfulAttempts }} ok · {{ u.ai.failedAttempts }} failed</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__label">Tokens (in/out)</span>
+          <span class="stat-card__value">{{ u.inputTokens }} / {{ u.outputTokens }}</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__label">Coach messages</span>
+          <span class="stat-card__value">{{ u.coachMessages.totalUsed }}</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__label">Food analyses</span>
+          <span class="stat-card__value">{{ u.foodImageAnalyses.totalUsed }}</span>
+        </div>
+      </div>
+      }
+    }
+  </div>
+}
+}

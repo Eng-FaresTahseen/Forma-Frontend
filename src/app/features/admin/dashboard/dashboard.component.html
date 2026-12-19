@@ -1,0 +1,97 @@
+<div class="page-header">
+  <h1>Dashboard</h1>
+  <div class="filter-bar">
+    <label>
+      Range
+      <select [value]="days()" (change)="setRange(+$any($event.target).value)">
+        <option [value]="7">Last 7 days</option>
+        <option [value]="30">Last 30 days</option>
+        <option [value]="90">Last 90 days</option>
+      </select>
+    </label>
+  </div>
+</div>
+
+@if (state() === 'loading') {
+  <div class="stat-grid">
+    @for (i of [1,2,3,4,5,6,7,8]; track i) {
+      <div class="stat-card"><div class="skeleton-row"></div></div>
+    }
+  </div>
+} @else if (state() === 'error') {
+  <div class="error-state">
+    <p>Couldn't load dashboard summary.</p>
+    <button class="btn btn-secondary" (click)="load()">Try again</button>
+  </div>
+} @else {
+  @if (summary(); as s) {
+  <div class="page-header__meta">
+    Range: {{ s.range.from }} → {{ s.range.to }} ({{ s.range.days }} days) ·
+    Generated {{ s.generatedAt }}
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <span class="stat-card__label">Total users</span>
+      <span class="stat-card__value">{{ s.users.total }}</span>
+      <span class="stat-card__sub">{{ s.users.registeredInRange }} new in range</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__label">Free users</span>
+      <span class="stat-card__value">{{ s.users.free }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__label">Premium active</span>
+      <span class="stat-card__value">{{ s.users.premiumActive }}</span>
+      <span class="stat-card__sub">{{ s.users.premiumExpiringIn7Days }} expiring in 7 days</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__label">Premium expired</span>
+      <span class="stat-card__value">{{ s.users.premiumExpired }}</span>
+      <span class="stat-card__sub">{{ s.users.premiumWithoutExpiry }} without expiry</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__label">Admins</span>
+      <span class="stat-card__value">{{ s.users.admins }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__label">Pending subscription requests</span>
+      <span class="stat-card__value">{{ s.pendingSubscriptionRequests }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__label">AI attempts</span>
+      <span class="stat-card__value">{{ s.ai.attempts }}</span>
+      <span class="stat-card__sub">
+        {{ s.ai.successfulAttempts }} ok · {{ s.ai.failedAttempts }} failed ·
+        {{ s.ai.distinctUsers }} users
+      </span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__label">Coach messages</span>
+      <span class="stat-card__value">{{ s.coachMessages.totalUsed }}</span>
+      <span class="stat-card__sub">{{ s.coachMessages.usersWhoUsedIt }} users</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__label">Food image analyses</span>
+      <span class="stat-card__value">{{ s.foodImageAnalyses.totalUsed }}</span>
+      <span class="stat-card__sub">{{ s.foodImageAnalyses.usersWhoUsedIt }} users</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__label">AI text vs vision</span>
+      <span class="stat-card__value">{{ s.ai.textAttempts }} / {{ s.ai.visionAttempts }}</span>
+      <span class="stat-card__sub">{{ s.ai.providerRateLimitedAttempts }} rate-limited</span>
+    </div>
+  </div>
+
+  @if (s.notAvailable.length) {
+    <div class="panel">
+      <div class="panel__title">Not available from the backend</div>
+      <ul>
+        @for (item of s.notAvailable; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </div>
+  }
+}
+}

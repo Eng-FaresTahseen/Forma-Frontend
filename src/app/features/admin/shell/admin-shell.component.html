@@ -1,0 +1,42 @@
+<div class="shell" [class.shell--collapsed]="collapsed()">
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <span class="sidebar__mark">F</span>
+      @if (!collapsed()) { <span>forma admin</span> }
+    </div>
+
+    <nav class="sidebar__nav">
+      @for (item of navItems; track item.path) {
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="sidebar__link--active"
+          class="sidebar__link"
+        >
+          <span class="sidebar__icon">{{ item.icon }}</span>
+          @if (!collapsed()) { <span>{{ item.label }}</span> }
+        </a>
+      }
+    </nav>
+
+    <button type="button" class="sidebar__collapse" (click)="toggleSidebar()">
+      {{ collapsed() ? '»' : '« Collapse' }}
+    </button>
+  </aside>
+
+  <div class="shell__main">
+    <header class="topbar">
+      <div class="topbar__breadcrumbs">{{ breadcrumb() }}</div>
+      <div class="topbar__identity">
+        @if (me()) {
+          <span>{{ me()!.name }}</span>
+          <span class="badge">{{ me()!.role }}</span>
+        }
+        <button type="button" class="btn btn-ghost" (click)="logout()">Log out</button>
+      </div>
+    </header>
+
+    <main class="shell__content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

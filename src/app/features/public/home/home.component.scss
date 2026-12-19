@@ -1,0 +1,222 @@
+section {
+  padding: var(--forma-space-9) 0;
+
+  @media (max-width: 640px) {
+    padding: var(--forma-space-7) 0;
+  }
+}
+
+h2 {
+  font-size: clamp(28px, 4vw, 40px);
+  max-width: 640px;
+  margin-bottom: var(--forma-space-6);
+}
+
+// ---------- Hero ----------
+.hero {
+  padding-top: var(--forma-space-9);
+  background: radial-gradient(
+    80% 60% at 80% 0%,
+    rgba(190, 246, 74, 0.1),
+    transparent 60%
+  );
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: var(--forma-space-8);
+
+    @media (max-width: 900px) {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+
+  &__copy {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--forma-space-4);
+
+    h1 {
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.08;
+      max-width: 620px;
+    }
+  }
+
+  &__sub {
+    font-size: 17px;
+    max-width: 480px;
+  }
+
+  &__actions {
+    display: flex;
+    gap: var(--forma-space-3);
+    margin-top: var(--forma-space-2);
+
+    @media (max-width: 900px) {
+      justify-content: center;
+    }
+  }
+
+  &__visual {
+    display: flex;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+}
+
+// ---------- Features ----------
+.features__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--forma-space-4);
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--forma-space-2);
+
+  &__icon {
+    font-size: 28px;
+  }
+
+  h3 {
+    font-size: 17px;
+  }
+
+  p {
+    font-size: 14px;
+  }
+}
+
+// ---------- Showcase ----------
+.showcase__row {
+  display: flex;
+  align-items: center;
+  gap: var(--forma-space-8);
+  padding: var(--forma-space-7) 0;
+  border-bottom: 1px solid var(--forma-border);
+
+  &:last-child { border-bottom: none; }
+
+  &--reverse { flex-direction: row-reverse; }
+
+  @media (max-width: 860px) {
+    flex-direction: column !important;
+    text-align: center;
+  }
+}
+
+.showcase__visual {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.showcase__copy {
+  max-width: 420px;
+
+  h3 {
+    font-size: 26px;
+    margin: var(--forma-space-2) 0;
+  }
+}
+
+.showcase__eyebrow {
+  color: var(--forma-lime);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+// ---------- How it works ----------
+.how__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--forma-space-4);
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (max-width: 560px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.how__step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--forma-space-2);
+  padding: var(--forma-space-4);
+  border-top: 2px solid var(--forma-lime);
+
+  h3 { font-size: 16px; }
+  p { font-size: 14px; }
+}
+
+.how__index {
+  font-size: 13px;
+  color: var(--forma-text-muted);
+  font-weight: 600;
+}
+
+// ---------- Download ----------
+.download {
+  background: var(--forma-lime);
+  border-radius: var(--forma-radius-lg);
+  margin: var(--forma-space-9) var(--forma-space-5);
+
+  @media (max-width: 640px) { margin: var(--forma-space-7) var(--forma-space-4); }
+
+  h2, p { color: var(--forma-text-on-lime); }
+  h2 { max-width: none; }
+  p { opacity: 0.8; max-width: 440px; margin-bottom: var(--forma-space-4); }
+
+  .btn-primary {
+    background: var(--forma-text-on-lime);
+    color: var(--forma-lime);
+    box-shadow: none;
+  }
+
+  &__unavailable {
+    font-size: 14px;
+    font-style: italic;
+  }
+}
+
+// ---------- FAQ ----------
+.faq__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--forma-space-2);
+  max-width: 720px;
+}
+
+.faq__item {
+  background: var(--forma-surface);
+  border: 1px solid var(--forma-border);
+  border-radius: var(--forma-radius-md);
+  padding: var(--forma-space-4);
+
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+
+    &::-webkit-details-marker { display: none; }
+  }
+
+  p {
+    margin-top: var(--forma-space-2);
+    font-size: 14px;
+  }
+}

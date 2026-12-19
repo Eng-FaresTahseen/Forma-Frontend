@@ -1,0 +1,105 @@
+.shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--forma-bg);
+}
+
+.sidebar {
+  width: var(--forma-sidebar-width);
+  background: var(--forma-surface);
+  border-right: 1px solid var(--forma-border);
+  display: flex;
+  flex-direction: column;
+  padding: var(--forma-space-4);
+  gap: var(--forma-space-5);
+  transition: width var(--forma-duration-md) var(--forma-ease);
+
+  .shell--collapsed & {
+    width: var(--forma-sidebar-width-collapsed);
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    padding: var(--forma-space-2);
+  }
+
+  &__mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--forma-lime);
+    color: var(--forma-text-on-lime);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: var(--forma-radius-sm);
+    color: var(--forma-text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+
+    &:hover { background: var(--forma-surface-2); color: var(--forma-text-primary); }
+
+    &--active {
+      background: var(--forma-lime-soft);
+      color: var(--forma-lime);
+    }
+  }
+
+  &__icon { width: 20px; text-align: center; }
+
+  &__collapse {
+    font-size: 13px;
+    color: var(--forma-text-muted);
+    padding: 8px;
+    text-align: left;
+    &:hover { color: var(--forma-text-primary); }
+  }
+}
+
+.shell__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  height: var(--forma-topbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--forma-space-5);
+  border-bottom: 1px solid var(--forma-border);
+
+  &__identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+  }
+}
+
+.shell__content {
+  flex: 1;
+  padding: var(--forma-space-6);
+  overflow: auto;
+}

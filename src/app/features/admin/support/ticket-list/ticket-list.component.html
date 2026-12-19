@@ -1,0 +1,118 @@
+<div class="page-header">
+  <h1>Support</h1>
+</div>
+
+@if (summaryState() === 'ready' && summary(); as s) {
+  <div class="stat-grid" style="margin-bottom: var(--forma-space-5);">
+    <div class="stat-card">
+      <span class="stat-card__label">Open</span>
+      <span class="stat-card__value">{{ s.openTickets }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__label">In progress</span>
+      <span class="stat-card__value">{{ s.inProgressTickets }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__label">Unassigned active</span>
+      <span class="stat-card__value">{{ s.unassignedActiveTickets }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__label">Awaiting admin</span>
+      <span class="stat-card__value">{{ s.awaitingAdminResponse }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__label">Unread by admin</span>
+      <span class="stat-card__value">{{ s.unreadByAdmin }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__label">Assigned to me</span>
+      <span class="stat-card__value">{{ s.assignedToMe }}</span>
+    </div>
+  </div>
+}
+
+<div class="panel" style="margin-bottom: var(--forma-space-5);">
+  <div class="filter-bar">
+    <label>
+      Status
+      <select [(ngModel)]="status">
+        <option value="">All</option>
+        <option value="OPEN">Open</option>
+        <option value="IN_PROGRESS">In progress</option>
+        <option value="RESOLVED">Resolved</option>
+        <option value="CLOSED">Closed</option>
+      </select>
+    </label>
+    <label>
+      Category
+      <select [(ngModel)]="category">
+        <option value="">All</option>
+        <option value="ACCOUNT">Account</option>
+        <option value="SUBSCRIPTION">Subscription</option>
+        <option value="WORKOUT">Workout</option>
+        <option value="NUTRITION">Nutrition</option>
+        <option value="AI_COACH">AI Coach</option>
+        <option value="BUG_REPORT">Bug report</option>
+        <option value="OTHER">Other</option>
+      </select>
+    </label>
+    <label style="flex-direction: row; align-items: center; gap: 6px;">
+      <input type="checkbox" [(ngModel)]="unreadByAdmin" style="min-width:auto;" /> Unread only
+    </label>
+    <label style="flex-direction: row; align-items: center; gap: 6px;">
+      <input type="checkbox" [(ngModel)]="awaitingAdmin" style="min-width:auto;" /> Awaiting admin
+    </label>
+    <button class="btn btn-primary" (click)="search()">Search</button>
+  </div>
+</div>
+
+<div class="panel">
+  @if (state() === 'loading') {
+    <div class="skeleton-row"></div>
+  } @else if (state() === 'error') {
+    <div class="error-state">
+      <p>Couldn't load tickets.</p>
+      <button class="btn btn-secondary" (click)="load()">Try again</button>
+    </div>
+  } @else {
+  @if (result(); as r) {
+    @if (r.items.length) {
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Subject</th><th>Requester</th><th>Category</th><th>Status</th>
+              <th>Assignee</th><th>Last activity</th><th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (t of r.items; track t.id) {
+              <tr [style.fontWeight]="t.unreadByAdmin ? 700 : 400">
+                <td>
+                  {{ t.subject }}
+                  @if (t.unreadByAdmin) { <span class="badge badge--warning">unread</span> }
+                  @if (t.awaitingAdminResponse) { <span class="badge badge--danger">awaiting</span> }
+                </td>
+                <td>{{ t.requester.name }}</td>
+                <td>{{ t.category }}</td>
+                <td><span class="badge">{{ t.status }}</span></td>
+                <td>{{ t.assignedAdminName || '—' }}</td>
+                <td>{{ t.lastActivityAt | slice:0:10 }}</td>
+                <td><a class="btn btn-ghost" [routerLink]="[t.id]">Open</a></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <forma-pagination
+        [page]="page()"
+        [totalPages]="r.totalPages"
+        [totalItems]="r.totalItems"
+        (pageChange)="goToPage($event)"
+      />
+    } @else {
+      <div class="empty-state">No tickets match these filters.</div>
+    }
+  }
+  }
+</div>

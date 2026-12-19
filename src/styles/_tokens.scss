@@ -1,0 +1,67 @@
+// =========================================================
+// Forma Design Tokens — premium dark fitness aesthetic
+// =========================================================
+
+:root {
+  // Brand
+  --forma-lime: #BEF64A;
+  --forma-lime-dim: #9FD93B;
+  --forma-lime-soft: rgba(190, 246, 74, 0.12);
+
+  // Surfaces
+  --forma-bg: #111014;
+  --forma-surface: #1B1920;
+  --forma-surface-2: #221F28;
+  --forma-border: rgba(255, 255, 255, 0.08);
+  --forma-border-strong: rgba(255, 255, 255, 0.14);
+
+  // Text
+  --forma-text-primary: #F5F5F7;
+  --forma-text-secondary: #A7A5AE;
+  --forma-text-muted: #726F7A;
+  --forma-text-on-lime: #0E1206;
+
+  // Semantic
+  --forma-danger: #FF6B6B;
+  --forma-danger-bg: rgba(255, 107, 107, 0.1);
+  --forma-warning: #FFC94A;
+  --forma-warning-bg: rgba(255, 201, 74, 0.1);
+  --forma-success: var(--forma-lime);
+  --forma-success-bg: var(--forma-lime-soft);
+
+  // Radii
+  --forma-radius-sm: 10px;
+  --forma-radius-md: 16px;
+  --forma-radius-lg: 24px;
+  --forma-radius-pill: 999px;
+
+  // Shadows
+  --forma-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --forma-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --forma-shadow-lime: 0 8px 30px rgba(190, 246, 74, 0.18);
+
+  // Spacing scale
+  --forma-space-1: 4px;
+  --forma-space-2: 8px;
+  --forma-space-3: 12px;
+  --forma-space-4: 16px;
+  --forma-space-5: 24px;
+  --forma-space-6: 32px;
+  --forma-space-7: 48px;
+  --forma-space-8: 64px;
+  --forma-space-9: 96px;
+
+  // Typography
+  --forma-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  // Layout
+  --forma-max-width: 1200px;
+  --forma-sidebar-width: 268px;
+  --forma-sidebar-width-collapsed: 84px;
+  --forma-topbar-height: 72px;
+
+  // Motion
+  --forma-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --forma-duration-fast: 150ms;
+  --forma-duration-md: 250ms;
+}

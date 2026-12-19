@@ -1,0 +1,35 @@
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--forma-lime);
+    outline-offset: 2px;
+  }
+}
+
+@mixin skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--forma-surface-2) 25%,
+    var(--forma-surface) 50%,
+    var(--forma-surface-2) 75%
+  );
+  background-size: 200% 100%;
+  animation: forma-skeleton 1.4s ease-in-out infinite;
+  border-radius: var(--forma-radius-sm);
+}
+
+@keyframes forma-skeleton {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

@@ -1,0 +1,99 @@
+<section class="hero">
+  <div class="container hero__row">
+    <div class="hero__copy">
+      <h1>Train, eat, and track it all with one coach in your pocket.</h1>
+      <p class="hero__sub">
+        Forma pairs a personalized workout and nutrition plan with Shafeq, an
+        AI coach that answers your questions as your routine changes.
+      </p>
+      <div class="hero__actions">
+        <a href="#download" class="btn btn-primary">Download Android</a>
+        <a href="#features" class="btn btn-secondary">Explore features</a>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <forma-phone-mockup size="lg" fallbackLabel="Forma home screen" />
+    </div>
+  </div>
+</section>
+
+<section id="features" class="features">
+  <div class="container">
+    <h2>Built around how you actually train</h2>
+    <div class="features__grid">
+      @for (feature of features; track feature.title) {
+        <div class="card feature-card">
+          <span class="feature-card__icon">{{ feature.icon }}</span>
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="showcase">
+  <div class="container">
+    @for (slide of showcase; track slide.title; let odd = $odd) {
+      <div class="showcase__row" [class.showcase__row--reverse]="odd">
+        <div class="showcase__visual">
+          <forma-phone-mockup [src]="slide.screenshot" [alt]="'Forma app: ' + slide.eyebrow" [fallbackLabel]="slide.eyebrow" />
+        </div>
+        <div class="showcase__copy">
+          <span class="showcase__eyebrow">{{ slide.eyebrow }}</span>
+          <h3>{{ slide.title }}</h3>
+          <p>{{ slide.description }}</p>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<section id="how-it-works" class="how">
+  <div class="container">
+    <h2>How Forma works</h2>
+    <div class="how__grid">
+      @for (step of steps; track step.title; let i = $index) {
+        <div class="how__step">
+          <span class="how__index">{{ i + 1 }}</span>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section id="download" class="download">
+  <div class="container download__row">
+    <div>
+      <h2>Bring Forma along.</h2>
+      <p>
+        Find the latest Forma Android release and download it directly to
+        your device.
+      </p>
+      @if (androidUrl) {
+        <a [href]="androidUrl" class="btn btn-primary">Download Forma</a>
+      } @else {
+        <p class="download__unavailable">
+          The Android download isn't configured yet. Check back soon.
+        </p>
+      }
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <div class="container">
+    <h2>Frequently asked questions</h2>
+    <div class="faq__list">
+      @for (item of faqs; track item.question) {
+        <details class="faq__item">
+          <summary>{{ item.question }}</summary>
+          <p>{{ item.answer }}</p>
+        </details>
+      }
+    </div>
+  </div>
+</section>
