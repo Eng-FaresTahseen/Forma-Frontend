@@ -207,13 +207,24 @@
 
       <div class="agent__visual">
         <div class="agent__avatar-frame">
-          <img
-            src="assets/brand/shafiq-avatar.jpg"
-            alt="Shafeq AI fitness coach"
-            class="agent__avatar"
-            width="280"
-            height="280"
-          />
+          <div class="agent__video-shell">
+            <video
+              class="agent__avatar"
+              [muted]="true"
+              [loop]="true"
+              [autoplay]="true"
+              [playsInline]="true"
+              preload="auto"
+              poster="assets/brand/shafiq-avatar.jpg"
+              aria-label="Shafeq AI fitness coach animation"
+            >
+              <source
+                src="assets/Robot_floating_and_breathing_95ec2c19.mp4"
+                type="video/mp4"
+              />
+            </video>
+            <div class="agent__vignette" aria-hidden="true"></div>
+          </div>
           <span class="agent__badge">
             <span class="hero__online-dot" aria-hidden="true"></span>
             AI Coach Inside Forma

@@ -89,7 +89,7 @@ const SHOWCASE: ShowcaseSlide[] = [
     title: 'Make meal tracking feel easy',
     description:
       'Add a meal in a few taps, or let AI estimate its nutrition. Keep calories and macros together without slowing down your day.',
-    screenshot: 'assets/app-screenshots/add-food.jpeg',
+    screenshot: 'assets/app-screenshots/add-food.png',
   },
   {
     index: '02',
@@ -105,7 +105,7 @@ const SHOWCASE: ShowcaseSlide[] = [
     title: 'Get guidance when you need it',
     description:
       'Ask Shafeq about workouts, meals, or your goals and get helpful guidance right inside the app.',
-    screenshot: 'assets/app-screenshots/shafeq.jpeg',
+    screenshot: 'assets/app-screenshots/shafeq.png',
     isShafeq: true,
   },
   {
@@ -248,6 +248,21 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
+    const video = this.el.nativeElement.querySelector(
+      'video.agent__avatar'
+    ) as HTMLVideoElement | null;
+    if (video) {
+      const reduced =
+        typeof window !== 'undefined' &&
+        window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) {
+        video.pause();
+      } else {
+        video.muted = true;
+        video.play().catch(() => {});
+      }
+    }
+
     const targets = Array.from(
       this.el.nativeElement.querySelectorAll('[data-reveal]')
     ) as HTMLElement[];
