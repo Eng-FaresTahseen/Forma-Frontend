@@ -1,4 +1,4 @@
 {
-  "apiBaseUrl": "https://YOUR-FORMA-BACKEND-DOMAIN",
-  "androidDownloadUrl": ""
+  "apiBaseUrl": "https://formabackend.vercel.app",
+  "androidDownloadUrl": "https://github.com/Eng-FaresTahseen/Forma-Releases/releases/download/v1.0.0/forma-android.apk"
 }
