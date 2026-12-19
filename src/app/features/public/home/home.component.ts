@@ -4,6 +4,7 @@ import {
   ElementRef,
   HostListener,
   OnDestroy,
+  ViewChild,
   inject,
   signal,
 } from '@angular/core';
@@ -185,9 +186,13 @@ const PUBLIC_FAQS: FaqItem[] = [
   styleUrl: './home.component.scss',
 })
 export class HomeComponent implements AfterViewInit, OnDestroy {
+  @ViewChild('shafeqVideo') private shafeqVideoRef?: ElementRef<HTMLVideoElement>;
   private readonly config = inject(RuntimeConfigService);
   private readonly el = inject(ElementRef<HTMLElement>);
   private observer: IntersectionObserver | null = null;
+  private videoObserver: IntersectionObserver | null = null;
+  private videoInView = false;
+  private userMuted = false;
 
   protected readonly androidUrl = this.config.androidDownloadUrl;
   protected readonly features = FEATURES;
@@ -207,6 +212,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   protected readonly heroY = signal(35);
   protected readonly tiltX = signal(0);
   protected readonly tiltY = signal(0);
+  protected readonly isMuted = signal(true);
 
   @HostListener('window:scroll')
   protected onWindowScroll(): void {
@@ -247,21 +253,48 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     card.style.setProperty('--my', `${event.clientY - rect.top}px`);
   }
 
-  ngAfterViewInit(): void {
-    const video = this.el.nativeElement.querySelector(
-      'video.agent__avatar'
-    ) as HTMLVideoElement | null;
-    if (video) {
-      const reduced =
-        typeof window !== 'undefined' &&
-        window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-      if (reduced) {
-        video.pause();
-      } else {
-        video.muted = true;
-        video.play().catch(() => {});
-      }
+  protected toggleVideoSound(event?: Event): void {
+    event?.stopPropagation();
+    const video = this.shafeqVideoRef?.nativeElement;
+    if (!video) return;
+
+    const nextMuted = !this.isMuted();
+    this.userMuted = nextMuted;
+    this.isMuted.set(nextMuted);
+    video.muted = nextMuted;
+    if (!nextMuted && this.videoInView) {
+      video.play().catch(() => {});
     }
+  }
+
+  private playWhenVisible(video: HTMLVideoElement): void {
+    if (this.userMuted) {
+      video.muted = true;
+      this.isMuted.set(true);
+      video.play().catch(() => {});
+      return;
+    }
+
+    // Try unmuted autoplay first; if the browser blocks unmuted autoplay before
+    // a user gesture, fall back seamlessly to muted playback so the video is visible.
+    video.muted = false;
+    video
+      .play()
+      .then(() => {
+        this.isMuted.set(false);
+      })
+      .catch(() => {
+        video.muted = true;
+        this.isMuted.set(true);
+        video.play().catch(() => {});
+      });
+  }
+
+  ngAfterViewInit(): void {
+    const video = this.shafeqVideoRef?.nativeElement ?? null;
+    const reduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
     const targets = Array.from(
       this.el.nativeElement.querySelectorAll('[data-reveal]')
@@ -269,7 +302,30 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
 
     if (typeof IntersectionObserver === 'undefined') {
       targets.forEach((node) => node.classList.add('is-visible'));
+      if (video && !reduced) {
+        this.videoInView = true;
+        this.playWhenVisible(video);
+      }
       return;
+    }
+
+    if (video && !reduced) {
+      this.videoObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            this.videoInView = entry.isIntersecting;
+            if (entry.isIntersecting) {
+              this.playWhenVisible(video);
+            } else {
+              video.muted = true;
+              this.isMuted.set(true);
+              video.pause();
+            }
+          }
+        },
+        { threshold: 0.35 }
+      );
+      this.videoObserver.observe(video);
     }
 
     this.observer = new IntersectionObserver(
@@ -290,5 +346,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   ngOnDestroy(): void {
     this.observer?.disconnect();
     this.observer = null;
+    this.videoObserver?.disconnect();
+    this.videoObserver = null;
   }
 }
