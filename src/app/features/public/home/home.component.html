@@ -1,3 +1,7 @@
+<div class="scroll-progress" aria-hidden="true">
+  <span class="scroll-progress__bar" [style.width.%]="scrollProgress()"></span>
+</div>
+
 <section class="hero">
   <div class="hero__grid-bg" aria-hidden="true"></div>
   <div class="container hero__row">
@@ -101,15 +105,20 @@
 
 <section id="features" class="features">
   <div class="container">
-    <div class="section-head">
+    <div class="section-head" data-reveal>
       <span class="section-kicker">Features</span>
       <h2>Built around how you actually train</h2>
       <p>Everything you need to plan workouts, track meals, and stay consistent — without switching between five apps.</p>
     </div>
 
     <div class="features__grid">
-      @for (feature of features; track feature.title) {
-        <article class="feature-card" [class.feature-card--featured]="feature.iconKey === 'shafeq'">
+      @for (feature of features; track feature.title; let i = $index) {
+        <article
+          class="feature-card"
+          [class.feature-card--featured]="feature.iconKey === 'shafeq'"
+          data-reveal
+          [style.--reveal-delay]="(i * 75) + 'ms'"
+        >
           <div class="feature-card__icon-wrap">
             @switch (feature.iconKey) {
               @case ('shafeq') {
@@ -164,7 +173,7 @@
 
 <section id="shafeq" class="agent">
   <div class="container">
-    <div class="agent__card">
+    <div class="agent__card" data-reveal>
       <div class="agent__glow" aria-hidden="true"></div>
 
       <div class="agent__visual">
@@ -221,13 +230,13 @@
 
 <section class="showcase">
   <div class="container">
-    <div class="section-head">
+    <div class="section-head" data-reveal>
       <span class="section-kicker">Inside the App</span>
       <h2>Designed for speed between sets</h2>
     </div>
 
     @for (slide of showcase; track slide.title; let odd = $odd) {
-      <div class="showcase__row" [class.showcase__row--reverse]="odd">
+      <div class="showcase__row" [class.showcase__row--reverse]="odd" data-reveal>
         <div class="showcase__visual">
           <div class="showcase__glow" aria-hidden="true"></div>
           <forma-phone-mockup
@@ -262,14 +271,14 @@
 
 <section id="how-it-works" class="how">
   <div class="container">
-    <div class="section-head">
+    <div class="section-head" data-reveal>
       <span class="section-kicker">How It Works</span>
       <h2>From setup to steady progress</h2>
     </div>
 
     <div class="how__grid">
       @for (step of steps; track step.title; let i = $index) {
-        <div class="how__step">
+        <div class="how__step" data-reveal [style.--reveal-delay]="(i * 90) + 'ms'">
           <span class="how__index">0{{ i + 1 }}</span>
           <h3>{{ step.title }}</h3>
           <p>{{ step.description }}</p>
@@ -281,7 +290,7 @@
 
 <section id="download" class="download-wrap">
   <div class="container">
-    <div class="download">
+    <div class="download" data-reveal>
       <div class="download__content">
         <div class="download__brand-row">
           <img
@@ -322,15 +331,15 @@
 
 <section id="faq" class="faq">
   <div class="container faq__row">
-    <div class="faq__intro">
+    <div class="faq__intro" data-reveal>
       <span class="section-kicker">FAQ</span>
       <h2>Frequently asked questions</h2>
       <p>Quick answers about Forma, Shafeq AI, privacy, and getting started on Android.</p>
     </div>
 
     <div class="faq__list">
-      @for (item of faqs; track item.question) {
-        <details class="faq__item">
+      @for (item of faqs; track item.question; let i = $index) {
+        <details class="faq__item" data-reveal [style.--reveal-delay]="(i * 60) + 'ms'">
           <summary>{{ item.question }}</summary>
           <p>{{ item.answer }}</p>
         </details>

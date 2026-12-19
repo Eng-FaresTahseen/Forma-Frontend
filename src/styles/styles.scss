@@ -84,10 +84,32 @@ input, select, textarea {
     background: var(--forma-lime);
     color: var(--forma-text-on-lime);
     box-shadow: var(--forma-shadow-lime);
+    position: relative;
+    overflow: hidden;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.36) 50%,
+        transparent 80%
+      );
+      transform: translateX(-130%);
+      transition: transform 0.65s var(--forma-ease);
+      pointer-events: none;
+    }
+
     &:hover {
       background: var(--forma-lime-bright);
-      transform: translateY(-1px);
-      box-shadow: 0 12px 34px rgba(190, 246, 74, 0.28);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(190, 246, 74, 0.32);
+
+      &::after {
+        transform: translateX(130%);
+      }
     }
   }
 
@@ -328,4 +350,78 @@ input, select, textarea {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+// ---------------------------------------------------------------
+// Shared motion primitives (respects reduced-motion preference)
+// ---------------------------------------------------------------
+
+@keyframes forma-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes forma-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes forma-float-alt {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(9px); }
+}
+
+@keyframes forma-pulse-glow {
+  0%, 100% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.09);
+  }
+}
+
+@keyframes forma-status-ring {
+  0% { box-shadow: 0 0 0 0 rgba(190, 246, 74, 0.65); }
+  70% { box-shadow: 0 0 0 8px rgba(190, 246, 74, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(190, 246, 74, 0); }
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s var(--forma-ease),
+    transform 0.7s var(--forma-ease);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+
+  &.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html, body {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

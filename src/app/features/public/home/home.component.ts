@@ -1,4 +1,12 @@
-import { Component, inject } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  HostListener,
+  OnDestroy,
+  inject,
+  signal,
+} from '@angular/core';
 import { RuntimeConfigService } from '../../../core/services/runtime-config.service';
 import { PhoneMockupComponent } from '../../../shared/components/phone-mockup/phone-mockup.component';
 
@@ -176,12 +184,57 @@ const PUBLIC_FAQS: FaqItem[] = [
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })
-export class HomeComponent {
+export class HomeComponent implements AfterViewInit, OnDestroy {
   private readonly config = inject(RuntimeConfigService);
+  private readonly el = inject(ElementRef<HTMLElement>);
+  private observer: IntersectionObserver | null = null;
 
   protected readonly androidUrl = this.config.androidDownloadUrl;
   protected readonly features = FEATURES;
   protected readonly showcase = SHOWCASE;
   protected readonly steps = STEPS;
   protected readonly faqs = PUBLIC_FAQS;
+  protected readonly scrollProgress = signal(0);
+
+  @HostListener('window:scroll')
+  protected onWindowScroll(): void {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - doc.clientHeight;
+    if (max <= 0) {
+      this.scrollProgress.set(0);
+      return;
+    }
+    const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
+    this.scrollProgress.set(pct);
+  }
+
+  ngAfterViewInit(): void {
+    const targets = Array.from(
+      this.el.nativeElement.querySelectorAll('[data-reveal]')
+    ) as HTMLElement[];
+
+    if (typeof IntersectionObserver === 'undefined') {
+      targets.forEach((node) => node.classList.add('is-visible'));
+      return;
+    }
+
+    this.observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            this.observer?.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.14, rootMargin: '0px 0px -48px 0px' }
+    );
+
+    targets.forEach((node) => this.observer?.observe(node));
+  }
+
+  ngOnDestroy(): void {
+    this.observer?.disconnect();
+    this.observer = null;
+  }
 }
