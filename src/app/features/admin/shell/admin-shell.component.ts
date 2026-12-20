@@ -47,6 +47,7 @@ export class AdminShellComponent {
 
   protected readonly navItems = NAV_ITEMS;
   protected readonly collapsed = signal(false);
+  protected readonly mobileMenuOpen = signal(false);
   protected readonly me = this.auth.adminMe;
 
   /**
@@ -80,6 +81,14 @@ export class AdminShellComponent {
 
   toggleSidebar(): void {
     this.collapsed.update((v) => !v);
+  }
+
+  toggleMobileMenu(): void {
+    this.mobileMenuOpen.update((v) => !v);
+  }
+
+  closeMobileMenu(): void {
+    this.mobileMenuOpen.set(false);
   }
 
   async logout(): Promise<void> {

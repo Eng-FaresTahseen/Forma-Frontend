@@ -2,6 +2,7 @@
   --phone-w: 268px;
   --phone-h: 556px;
   width: var(--phone-w);
+  max-width: 100%;
   height: var(--phone-h);
   border-radius: 40px;
   background: linear-gradient(160deg, #222228 0%, #0a0a0d 45%, #16161b 100%);
@@ -18,12 +19,24 @@
   }
 
   @media (max-width: 480px) {
-    --phone-w: 220px;
-    --phone-h: 456px;
+    --phone-w: 224px;
+    --phone-h: 464px;
+    border-radius: 34px;
+    padding: 8px;
 
     &--lg {
-      --phone-w: 248px;
-      --phone-h: 512px;
+      --phone-w: 256px;
+      --phone-h: 528px;
+    }
+  }
+
+  @media (max-width: 360px) {
+    --phone-w: 204px;
+    --phone-h: 422px;
+
+    &--lg {
+      --phone-w: 224px;
+      --phone-h: 464px;
     }
   }
 }

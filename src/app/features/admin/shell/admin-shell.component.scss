@@ -2,6 +2,22 @@
   display: flex;
   min-height: 100vh;
   background: var(--forma-bg);
+  position: relative;
+}
+
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 40;
+
+  @media (max-width: 900px) {
+    .shell--mobile-open & {
+      display: block;
+    }
+  }
 }
 
 .sidebar {
@@ -12,10 +28,26 @@
   flex-direction: column;
   padding: var(--forma-space-4);
   gap: var(--forma-space-5);
-  transition: width var(--forma-duration-md) var(--forma-ease);
+  transition: width var(--forma-duration-md) var(--forma-ease),
+              transform var(--forma-duration-md) var(--forma-ease);
+  flex-shrink: 0;
 
   .shell--collapsed & {
     width: var(--forma-sidebar-width-collapsed);
+  }
+
+  @media (max-width: 900px) {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 50;
+    width: 268px !important;
+    transform: translateX(-100%);
+    overflow-y: auto;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
+
+    .shell--mobile-open & {
+      transform: translateX(0);
+    }
   }
 
   &__brand {
@@ -69,6 +101,10 @@
     padding: 8px;
     text-align: left;
     &:hover { color: var(--forma-text-primary); }
+
+    @media (max-width: 900px) {
+      display: none;
+    }
   }
 }
 
@@ -84,14 +120,75 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--forma-space-3);
   padding: 0 var(--forma-space-5);
   border-bottom: 1px solid var(--forma-border);
+
+  @media (max-width: 640px) {
+    height: 64px;
+    padding: 0 var(--forma-space-3);
+  }
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  &__burger {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+    border-radius: 8px;
+
+    span {
+      width: 20px;
+      height: 2px;
+      background: var(--forma-text-primary);
+      border-radius: 2px;
+    }
+
+    &:hover {
+      background: var(--forma-surface-2);
+    }
+
+    @media (max-width: 900px) {
+      display: flex;
+    }
+  }
+
+  &__breadcrumbs {
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 
   &__identity {
     display: flex;
     align-items: center;
     gap: 12px;
     font-size: 14px;
+    flex-shrink: 0;
+
+    @media (max-width: 640px) {
+      gap: 6px;
+    }
+  }
+
+  &__name,
+  &__role {
+    @media (max-width: 640px) {
+      display: none;
+    }
+  }
+
+  &__logout {
+    padding: 8px 12px;
+    font-size: 13px;
   }
 }
 
@@ -99,4 +196,12 @@
   flex: 1;
   padding: var(--forma-space-6);
   overflow: auto;
+
+  @media (max-width: 768px) {
+    padding: var(--forma-space-4);
+  }
+
+  @media (max-width: 480px) {
+    padding: var(--forma-space-3);
+  }
 }

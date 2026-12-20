@@ -1,8 +1,10 @@
-<div class="shell" [class.shell--collapsed]="collapsed()">
+<div class="shell" [class.shell--collapsed]="collapsed()" [class.shell--mobile-open]="mobileMenuOpen()">
+  <div class="sidebar-backdrop" (click)="closeMobileMenu()" aria-hidden="true"></div>
+
   <aside class="sidebar">
     <div class="sidebar__brand">
       <img src="assets/brand/forma-icon.png" alt="Forma logo" class="sidebar__mark" width="32" height="32" />
-      @if (!collapsed()) { <span>forma admin</span> }
+      @if (!collapsed() || mobileMenuOpen()) { <span>forma admin</span> }
     </div>
 
     <nav class="sidebar__nav">
@@ -11,9 +13,10 @@
           [routerLink]="item.path"
           routerLinkActive="sidebar__link--active"
           class="sidebar__link"
+          (click)="closeMobileMenu()"
         >
           <span class="sidebar__icon">{{ item.icon }}</span>
-          @if (!collapsed()) { <span>{{ item.label }}</span> }
+          @if (!collapsed() || mobileMenuOpen()) { <span>{{ item.label }}</span> }
         </a>
       }
     </nav>
@@ -25,13 +28,24 @@
 
   <div class="shell__main">
     <header class="topbar">
-      <div class="topbar__breadcrumbs">{{ breadcrumb() }}</div>
+      <div class="topbar__left">
+        <button
+          type="button"
+          class="topbar__burger"
+          (click)="toggleMobileMenu()"
+          aria-label="Toggle admin menu"
+          [attr.aria-expanded]="mobileMenuOpen()"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <div class="topbar__breadcrumbs">{{ breadcrumb() }}</div>
+      </div>
       <div class="topbar__identity">
         @if (me()) {
-          <span>{{ me()!.name }}</span>
-          <span class="badge">{{ me()!.role }}</span>
+          <span class="topbar__name">{{ me()!.name }}</span>
+          <span class="badge topbar__role">{{ me()!.role }}</span>
         }
-        <button type="button" class="btn btn-ghost" (click)="logout()">Log out</button>
+        <button type="button" class="btn btn-ghost topbar__logout" (click)="logout()">Log out</button>
       </div>
     </header>
 

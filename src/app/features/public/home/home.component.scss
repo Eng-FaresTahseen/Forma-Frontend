@@ -217,6 +217,15 @@ h2 {
     gap: var(--forma-space-3);
     margin-top: var(--forma-space-1);
     flex-wrap: wrap;
+
+    @media (max-width: 480px) {
+      width: 100%;
+      flex-direction: column;
+
+      .btn {
+        width: 100%;
+      }
+    }
   }
 
   &__highlights {
@@ -307,11 +316,11 @@ h2 {
     }
 
     @media (max-width: 1120px) {
-      &--agent { left: -24px; }
-      &--brand { right: -20px; }
+      &--agent { left: -12px; }
+      &--brand { right: -10px; }
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 768px) {
       display: none;
     }
   }
@@ -462,10 +471,16 @@ h2 {
     border: 1px solid rgba(190, 246, 74, 0.24);
     box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       grid-template-columns: 1fr;
       padding: var(--forma-space-6) var(--forma-space-5);
       gap: var(--forma-space-6);
+    }
+
+    @media (max-width: 480px) {
+      padding: var(--forma-space-5) var(--forma-space-4);
+      border-radius: 22px;
+      gap: var(--forma-space-5);
     }
   }
 
@@ -920,6 +935,10 @@ h2 {
     &:hover {
       background: #171c0b;
       transform: translateY(-1px);
+    }
+
+    @media (max-width: 480px) {
+      width: 100%;
     }
   }
 
