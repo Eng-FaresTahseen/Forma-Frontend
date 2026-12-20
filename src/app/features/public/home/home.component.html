@@ -206,44 +206,59 @@
       <div class="agent__glow" aria-hidden="true"></div>
 
       <div class="agent__visual">
-        <div class="agent__avatar-frame">
-          <div class="agent__video-shell">
-            <video
-              #shafeqVideo
-              class="agent__avatar"
-              src="assets/Robot_floating_and_breathing_95ec2c19.mp4"
-              poster="assets/brand/shafiq-avatar.jpg"
-              [muted]="isMuted()"
-              [loop]="true"
-              [playsInline]="true"
-              preload="auto"
-              aria-label="Shafeq AI fitness coach animation"
-              (click)="toggleVideoSound()"
-            ></video>
-            <div class="agent__vignette" aria-hidden="true"></div>
-            <button
-              type="button"
-              class="agent__sound-btn"
-              (click)="toggleVideoSound($event)"
-              [attr.aria-label]="isMuted() ? 'Unmute Shafeq video' : 'Mute Shafeq video'"
-              [attr.aria-pressed]="!isMuted()"
-            >
-              @if (isMuted()) {
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                  <line x1="23" y1="9" x2="17" y2="15" />
-                  <line x1="17" y1="9" x2="23" y2="15" />
-                </svg>
-                <span>Sound off</span>
-              } @else {
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-                </svg>
-                <span>Sound on</span>
+        <div class="agent__media-col">
+          <div class="agent__avatar-frame">
+            <div class="agent__video-shell">
+              <video
+                #shafeqVideo
+                class="agent__avatar"
+                src="assets/Robot_floating_and_breathing_95ec2c19.mp4"
+                poster="assets/brand/shafiq-avatar.jpg"
+                [muted]="isMuted()"
+                [playsInline]="true"
+                preload="auto"
+                aria-label="Shafeq AI fitness coach animation"
+                (click)="toggleVideoSound()"
+                (ended)="onVideoEnded()"
+              ></video>
+              <button
+                type="button"
+                class="agent__sound-btn"
+                (click)="toggleVideoSound($event)"
+                [attr.aria-label]="isMuted() ? 'Unmute Shafeq video' : 'Mute Shafeq video'"
+                [attr.aria-pressed]="!isMuted()"
+              >
+                @if (isMuted()) {
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <line x1="23" y1="9" x2="17" y2="15" />
+                    <line x1="17" y1="9" x2="23" y2="15" />
+                  </svg>
+                  <span>Sound off</span>
+                } @else {
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                  </svg>
+                  <span>Sound on</span>
+                }
+              </button>
+              @if (videoEnded()) {
+                <button
+                  type="button"
+                  class="agent__replay-btn"
+                  (click)="replayVideo($event)"
+                  aria-label="Replay Shafeq video"
+                >
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="1 4 1 10 7 10" />
+                    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+                  </svg>
+                  <span>Replay</span>
+                </button>
               }
-            </button>
+            </div>
           </div>
           <span class="agent__badge">
             <span class="hero__online-dot" aria-hidden="true"></span>

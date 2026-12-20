@@ -212,7 +212,8 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   protected readonly heroY = signal(35);
   protected readonly tiltX = signal(0);
   protected readonly tiltY = signal(0);
-  protected readonly isMuted = signal(true);
+  protected readonly isMuted = signal(false);
+  protected readonly videoEnded = signal(false);
 
   @HostListener('window:scroll')
   protected onWindowScroll(): void {
@@ -262,12 +263,30 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     this.userMuted = nextMuted;
     this.isMuted.set(nextMuted);
     video.muted = nextMuted;
-    if (!nextMuted && this.videoInView) {
+    if (!nextMuted && this.videoInView && !this.videoEnded()) {
       video.play().catch(() => {});
     }
   }
 
+  protected onVideoEnded(): void {
+    this.videoEnded.set(true);
+  }
+
+  protected replayVideo(event?: Event): void {
+    event?.stopPropagation();
+    const video = this.shafeqVideoRef?.nativeElement;
+    if (!video) return;
+
+    this.videoEnded.set(false);
+    video.currentTime = 0;
+    video.muted = this.userMuted;
+    this.isMuted.set(this.userMuted);
+    video.play().catch(() => {});
+  }
+
   private playWhenVisible(video: HTMLVideoElement): void {
+    if (this.videoEnded()) return;
+
     if (this.userMuted) {
       video.muted = true;
       this.isMuted.set(true);
@@ -276,7 +295,8 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     }
 
     // Try unmuted autoplay first; if the browser blocks unmuted autoplay before
-    // a user gesture, fall back seamlessly to muted playback so the video is visible.
+    // a user gesture, fall back seamlessly to muted playback so the video is visible
+    // and unlock audio automatically on the user's first click/tap.
     video.muted = false;
     video
       .play()
